@@ -1,0 +1,2717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registration Page</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <style>
+    :root { 
+      --accent: #4FB377; 
+      --accent-light: rgba(79, 179, 119, 0.1);
+      --danger: #f44336; 
+      --muted: #cccccc; 
+      --text-primary: #222;
+      --text-secondary: #555;
+      --border: #e0e0e0;
+      --bg: #f8fafc;
+      --card-bg: #fff;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+    }
+
+    /* center the container both vertically and horizontally */
+    body {
+      overflow-y: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    /* container centered horizontally with reasonable top spacing */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-width: 550px;
+      max-width: 550px;
+      margin: 36px auto;
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      box-sizing: border-box;
+      transition: var(--transition);
+    }
+
+    h2 { 
+      text-align: center; 
+      margin: 0 0 12px 0; 
+      font-size: 24px; 
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .stepper { 
+      list-style: none; 
+      padding: 0; 
+      margin: 12px 0 16px; 
+      display: flex; 
+      gap: 16px; 
+      flex-wrap: wrap; 
+      justify-content: space-between;
+    }
+    
+    .step { 
+      display: flex; 
+      align-items: center; 
+      gap: 8px; 
+      color: #6b7280; 
+      font-size: 14px; 
+      flex: 1;
+      min-width: 100px;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    
+    .step .step-number { 
+      width: 24px; 
+      height: 24px; 
+      border-radius: 50%; 
+      display: inline-flex; 
+      align-items: center; 
+      justify-content: center; 
+      background: #e5e7eb; 
+      font-weight: 600; 
+      font-size: 13px;
+      transition: var(--transition);
+    }
+    
+    .step.active { 
+      color: var(--text-primary); 
+      font-weight: 500;
+    }
+    
+    .step.active .step-number { 
+      background: var(--accent); 
+      color: #fff; 
+      transform: scale(1.1);
+    }
+
+    .progress-bar-container { 
+      background: #e5e7eb; 
+      height: 6px; 
+      border-radius: 9999px; 
+      overflow: hidden; 
+      margin: 16px 0 24px; 
+    }
+    
+    .progress-bar { 
+      width: 0; 
+      height: 100%; 
+      background: linear-gradient(90deg, #f44336, #ff9800, #4caf50); 
+      background-size: 300% 100%; 
+      animation: bgPulse 3s linear infinite; 
+      transition: width 0.4s ease; 
+    }
+    
+    @keyframes bgPulse { 
+      0% { background-position: 0 0 } 
+      50% { background-position: 100% 0 } 
+      100% { background-position: 0 0 } 
+    }
+
+    .name-row { 
+      display: flex; 
+      gap: 16px; 
+      margin-bottom: 16px; 
+      flex-wrap: wrap; 
+    }
+    
+    .name-field { 
+      flex: 1; 
+      min-width: 0; 
+    }
+    
+    .name-field label { 
+      display: block; 
+      margin-bottom: 8px; 
+      font-weight: 500; 
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    
+    .name-field input { 
+      width: 100%; 
+      padding: 12px; 
+      border: 1px solid var(--border); 
+      border-radius: 8px; 
+      font-size: 15px; 
+      box-sizing: border-box; 
+      background: var(--card-bg); 
+      transition: var(--transition);
+    }
+    
+    .name-field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+      outline: none;
+    }
+
+    .input-wrapper { 
+      position: relative; 
+      display: block; 
+      margin-bottom: 16px; 
+      min-height: 48px; 
+    }
+    
+    .input-wrapper input, 
+    .input-wrapper textarea { 
+      width: 100%; 
+      padding: 12px; 
+      box-sizing: border-box; 
+      border-radius: 8px; 
+      border: 1px solid var(--border); 
+      height: 48px; 
+      line-height: 24px; 
+      background: var(--card-bg); 
+      font-size: 15px;
+      transition: var(--transition);
+    }
+    
+    .input-wrapper input:focus,
+    .input-wrapper textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+      outline: none;
+    }
+    
+    textarea { 
+      min-height: 100px; 
+      padding-top: 12px; 
+      resize: vertical; 
+    }
+
+    /* custom dropdown: position relative so options can be absolute
+       IMPORTANT CHANGE: move padding into .selected so clicking around the field
+       (the full visible area) is handled by the .selected element covering that area.
+       This ensures clicking anywhere on the dropdown opens it. */
+    .custom-dropdown { 
+      border: 1px solid var(--border); 
+      border-radius: 8px; 
+      /* remove outer padding so .selected controls the clickable area */
+      padding: 0;
+      background: var(--card-bg); 
+      display: flex; 
+      align-items: center; 
+      cursor: pointer; 
+      position: relative;
+      transition: var(--transition);
+      min-height: 48px;
+    }
+    
+    .custom-dropdown:hover {
+      border-color: var(--accent);
+    }
+    
+    .custom-dropdown.open {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+    
+    /* ensure the selected area lays out the text and icon so the icon sits at the far right
+       and make it fill the whole dropdown field visually and for pointer events */
+    .custom-dropdown .selected { 
+      display: flex; 
+      align-items: center; 
+      gap: 8px; 
+      width: 100%; 
+      font-size: 15px;
+      color: var(--text-primary);
+      padding: 12px;
+      box-sizing: border-box;
+      cursor: pointer;
+    }
+    
+    /* make the dropdown arrow slightly bigger and keep it on the right */
+    .custom-dropdown .dropdown-icon { 
+      margin-left: auto; 
+      transition: transform 0.3s ease; 
+      font-size: 20px; 
+      vertical-align: middle; 
+      color: var(--text-secondary);
+    }
+    
+    .custom-dropdown.open .dropdown-icon { 
+      transform: rotate(180deg); 
+      color: var(--accent);
+    }
+
+    /* dropdown options absolutely positioned and hidden by default */
+    .dropdown-options {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 8px);
+      z-index: 40;
+      max-height: 220px;
+      overflow: auto;
+      padding: 8px;
+      background: var(--card-bg);
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      list-style: none;
+      margin: 0;
+      animation: fadeIn 0.2s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .custom-dropdown.open .dropdown-options { 
+      display: block; 
+    }
+
+    .dropdown-options li { 
+      padding: 10px 12px; 
+      cursor: pointer; 
+      border-radius: 6px; 
+      font-size: 14px;
+      transition: var(--transition);
+    }
+    
+    .dropdown-options li:hover { 
+      background: #f6f6f6; 
+    }
+    
+    .dropdown-options li[aria-selected="true"] {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    /* search dropdown: options absolute to avoid layout shift */
+    .search-dropdown { 
+      border: 1px solid var(--border); 
+      border-radius: 8px; 
+      padding: 12px; 
+      background: var(--card-bg); 
+      position: relative;
+      transition: var(--transition);
+    }
+    
+    .search-dropdown:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+    
+    .search-dropdown input[type="search"] { 
+      width: 100%; 
+      padding: 10px 12px; 
+      border-radius: 6px; 
+      border: 1px solid var(--border); 
+      margin-bottom: 8px; 
+      font-size: 15px;
+      transition: var(--transition);
+    }
+    
+    .search-dropdown input[type="search"]:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+    
+    .search-dropdown .options {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: calc(100% + 8px);
+      max-height: 220px;
+      overflow: auto;
+      background: var(--card-bg);
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      display: none;
+      z-index: 40;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      animation: fadeIn 0.2s ease-out;
+    }
+    
+    .search-dropdown .option { 
+      padding: 10px 12px; 
+      cursor: pointer; 
+      border-bottom: 1px solid #f7f7f7; 
+      font-size: 14px;
+      transition: var(--transition);
+    }
+    
+    .search-dropdown .option:hover { 
+      background: #f6f6f6; 
+    }
+    
+    .search-dropdown .options.show { 
+      display: block; 
+    }
+
+    .form-toggle { 
+      display: flex; 
+      justify-content: center; 
+      gap: 8px; 
+      align-items: center; 
+      padding: 8px; 
+      background: #f1f5f9; 
+      border-radius: 28px; 
+      margin: 20px auto 24px; 
+      width: fit-content; 
+      transition: var(--transition);
+    }
+    
+    .form-toggle button { 
+      border: none; 
+      background: transparent; 
+      padding: 10px 20px; 
+      border-radius: 20px; 
+      cursor: pointer; 
+      font-weight: 600; 
+      color: #444; 
+      min-width: 100px;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+    
+    .form-toggle button.active { 
+      background: var(--accent); 
+      color: #fff; 
+      box-shadow: 0 4px 12px rgba(79, 179, 119, 0.2);
+    }
+    
+    .form-toggle button:not(.active):hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .signup-form { 
+      display: none; 
+      margin-top: 8px; 
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    
+    .signup-form.active { 
+      display: block; 
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* IMPORTANT: hide steps by default, show only active one */
+    .form-step { 
+      display: none; 
+      animation: fadeIn 0.3s ease-out;
+    }
+    
+    .form-step.active { 
+      display: block; 
+    }
+
+    .hidden { 
+      display: none !important; 
+    }
+    
+    .error-message { 
+      color: var(--danger); 
+      font-size: 13px; 
+      margin-top: 6px; 
+      margin-bottom: 6px; 
+      display: block; 
+      line-height: 1.2; 
+    }
+
+    .input-error input, 
+    .input-error textarea, 
+    .input-error .selected,
+    .input-error .search-dropdown { 
+      border-color: var(--danger) !important; 
+      box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.08); 
+    }
+
+    .already-login { 
+      text-align: center; 
+      margin-top: 16px; 
+      font-size: 14px; 
+      color: var(--text-secondary);
+    }
+    
+    .already-login a { 
+      color: var(--accent); 
+      text-decoration: none; 
+      font-weight: 600; 
+      margin-left: 6px; 
+      transition: color 0.2s ease;
+    }
+    
+    .already-login a:hover {
+      text-decoration: underline;
+    }
+
+    .inline-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+      gap: 12px; 
+      margin: 12px 0 20px; 
+    }
+    
+    .pill { 
+      padding: 12px; 
+      border-radius: 12px; 
+      border: 1px solid var(--border); 
+      background: var(--card-bg); 
+      cursor: pointer; 
+      text-align: center; 
+      user-select: none; 
+      font-size: 14px;
+      transition: var(--transition);
+    }
+    
+    .pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    
+    .pill.active { 
+      background: var(--accent); 
+      color: #fff; 
+      border-color: var(--accent); 
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(79, 179, 119, 0.2);
+    }
+
+    .subject-option, 
+    .grade-option { 
+      transition: transform 0.1s ease; 
+    }
+    
+    .subject-option:hover, 
+    .grade-option:hover { 
+      transform: translateY(-2px); 
+    }
+
+    .rates-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+      gap: 12px; 
+      margin-top: 12px; 
+    }
+    
+    .rates-grid .rate-wrapper label { 
+      display: block; 
+      margin-bottom: 8px; 
+      font-weight: 500; 
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    
+    .rates-grid .rate-wrapper input[type="number"] { 
+      width: 100%; 
+      padding: 12px; 
+      border-radius: 8px; 
+      border: 1px solid var(--border); 
+      font-size: 15px;
+      transition: var(--transition);
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+    
+    .rates-grid .rate-wrapper input[type="number"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+      outline: none;
+    }
+
+    /* Ensure availabilityRates container and its inputs are responsive and don't overflow on mobile */
+    #availabilityRatesContainer { width: 100%; box-sizing: border-box; }
+    #availabilityRatesContainer .rate-wrapper { width: 100%; box-sizing: border-box; }
+    #availabilityRatesContainer .rate-wrapper input { width: 100%; max-width: 100%; box-sizing: border-box; }
+    /* The last input under the 2-hour section should have margin-bottom: 10px */
+    #availabilityRatesContainer > div:last-child .rate-wrapper:last-child { margin-bottom: 10px; }
+
+    /* checklist: remove bullets and tighten spacing */
+    .checklist { 
+      list-style: none; 
+      padding: 8px 0 10px 0; 
+      margin: 0 0 12px 0; 
+    }
+    
+    .checklist li { 
+      display: flex; 
+      gap: 8px; 
+      align-items: center; 
+      font-size: 13px; 
+      color: var(--text-secondary); 
+      padding: 6px 0; 
+      transition: color 0.2s ease;
+    }
+    
+    .checklist .icon { 
+      font-size: 16px; 
+    }
+    
+    .checklist li.valid {
+      color: var(--accent);
+    }
+    
+    .checklist li.invalid {
+      color: var(--text-secondary);
+    }
+
+    /* toast & loader */
+    #toast { 
+      position: fixed; 
+      top: 24px; 
+      right: 24px; 
+      max-width: 340px; 
+      padding: 16px 20px; 
+      border-radius: 12px; 
+      color: #fff; 
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); 
+      transform: translateY(-20px); 
+      opacity: 0; 
+      pointer-events: none; 
+      transition: opacity 0.3s ease, transform 0.3s ease; 
+      z-index: 9999; 
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; 
+      position: fixed;
+    }
+    
+    /* Styled close (X) button positioned on the right inside toast */
+    #toast .toast-close {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.95);
+      transition: background 0.15s ease, transform 0.08s ease;
+      z-index: 2;
+    }
+    #toast .toast-close:hover { background: rgba(255,255,255,0.14); transform: translateY(-1px); }
+    #toast .toast-close:active { transform: translateY(0); background: rgba(255,255,255,0.06); }
+    /* when toast is warning (black on yellow) make close visible on dark text */
+    #toast.toast-warning .toast-close { background: rgba(0,0,0,0.06); color: #000; }
+
+    #toast.show { 
+      opacity: 1; 
+      transform: translateY(0); 
+      pointer-events: auto; 
+    }
+    
+    .toast-success { background: #10B981; } 
+    .toast-info { background: #3B82F6; } 
+    .toast-error { background: #EF4444; } 
+    .toast-warning { background: #F59E0B; color: #000; }
+
+    .loading-overlay { 
+      position: fixed; 
+      inset: 0; 
+      background: rgba(17, 24, 39, 0.6); 
+      backdrop-filter: blur(4px); 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      z-index: 9998; 
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    
+    .loading-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    
+    .loading-card { 
+      background: #0b1220; 
+      color: #fff; 
+      border-radius: 16px; 
+      padding: 24px 28px; 
+      display: flex; 
+      align-items: center; 
+      gap: 16px; 
+      min-width: 280px; 
+      border: 1px solid rgba(255, 255, 255, 0.08); 
+      transform: translateY(10px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .loading-overlay.show .loading-card {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .spinner { 
+      width: 28px; 
+      height: 28px; 
+      border: 3px solid rgba(255, 255, 255, 0.2); 
+      border-top-color: var(--accent); 
+      border-radius: 50%; 
+      animation: spin 0.8s linear infinite; 
+    }
+    
+    @keyframes spin { 
+      to { transform: rotate(360deg) } 
+    }
+
+    /* buttons area: back left, next right */
+    .form-buttons { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      gap: 12px; 
+      margin-top: 24px; 
+    }
+    
+    .form-buttons .btn { 
+      padding: 12px 20px; 
+      border-radius: 8px; 
+      border: none; 
+      cursor: pointer; 
+      min-width: 120px; 
+      font-weight: 600; 
+      font-size: 15px;
+      transition: var(--transition);
+      user-select: none;
+    }
+    
+    .btn-primary { 
+      background: var(--accent); 
+      color: #fff; 
+      box-shadow: 0 6px 18px rgba(79, 179, 119, 0.15); 
+    }
+    
+    .btn-primary:hover {
+      background: #3fa367;
+      box-shadow: 0 8px 20px rgba(79, 179, 119, 0.25);
+    }
+    
+    .btn-secondary { 
+      background: #f1f1f1; 
+      color: #444; 
+      border: 1px solid #e6e6e6; 
+    }
+    
+    .btn-secondary:hover {
+      background: #e5e5e5;
+    }
+    
+    .btn[disabled] { 
+      opacity: 0.6; 
+      cursor: not-allowed; 
+      box-shadow: none; 
+      transform: none !important;
+    }
+
+    /* active / pressed effect requested */
+    .form-buttons .btn:active {
+      transform: translateY(1px) scale(0.995);
+      box-shadow: none;
+    }
+    /* optional visual while submitting */
+    .form-buttons .btn.loading {
+      cursor: progress;
+      opacity: 0.85;
+      transform: translateY(0);
+      filter: saturate(0.98);
+    }
+
+    .toggle-password { 
+      position: absolute; 
+      right: 12px; 
+      top: 50%; 
+      transform: translateY(-50%); 
+      font-size: 18px; 
+      cursor: pointer; 
+      padding: 6px; 
+      border-radius: 6px; 
+      background: transparent; 
+      border: none; 
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    
+    .toggle-password:hover { 
+      background: rgba(0, 0, 0, 0.05); 
+    }
+    
+    .toggle-password:active { 
+      background: rgba(0, 0, 0, 0.1); 
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    label.required:after {
+      content: " *";
+      color: var(--danger);
+    }
+
+    .small-muted {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* DOB select styling */
+    .dob-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dob-row select {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      font-size: 14px;
+      height: 44px;
+      transition: var(--transition);
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+    }
+    .dob-row select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+      outline: none;
+    }
+    .dob-select-small { width: 28%; min-width: 80px; }
+    .dob-select-medium { width: 36%; min-width: 110px; }
+    .dob-select-year { width: 36%; min-width: 110px; }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 24px;
+        margin: 16px auto;
+        min-width: unset;
+        width: 100%;
+      }
+      
+      .name-row {
+        flex-direction: column;
+        gap: 16px;
+      }
+      
+      .inline-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-buttons .btn {
+        min-width: 100px;
+        padding: 12px 16px;
+      }
+      
+      .stepper {
+        gap: 8px;
+      }
+      
+      .step {
+        min-width: unset;
+        font-size: 13px;
+      }
+      
+      .rates-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* additional small-screen protection for availability rates */
+      #availabilityRatesContainer { padding-right: 0; }
+      #availabilityRatesContainer .rate-wrapper { padding-right: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+        border-radius: 12px;
+      }
+      
+      h2 {
+        font-size: 22px;
+      }
+      
+      .form-toggle button {
+        min-width: 80px;
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+      
+      .pill {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 16px;
+        align-items: flex-start;
+      }
+      
+      .container {
+        padding: 16px;
+        margin: 0;
+      }
+      
+      .form-toggle {
+        width: 100%;
+      }
+      
+      .form-toggle button {
+        flex: 1;
+      }
+      .dob-row { flex-direction: column; gap: 6px; }
+      .dob-select-small, .dob-select-medium, .dob-select-year { width: 100%; min-width: unset; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-labelledby="title">
+    <div class="form-toggle" aria-hidden="false">
+      <button id="showStudent" class="active" type="button">Student</button>
+      <button id="showTeacher" type="button">Teacher</button>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay hidden" aria-hidden="true">
+      <div class="loading-card" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <div class="loading-text">
+          <div class="title">Creating account...</div>
+          <div class="sub">Please wait a moment</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- STUDENT -->
+    <div class="signup-form active" id="student-form">
+      <h2 id="title">Student Registration</h2>
+      <ul class="stepper" aria-hidden="false">
+        <li class="step active"><span class="step-number">1</span> <span class="step-text">Basic Info</span></li>
+        <li class="step"><span class="step-number">2</span> <span class="step-text">Credentials</span></li>
+        <li class="step"><span class="step-number">3</span> <span class="step-text">Details</span></li>
+      </ul>
+
+      <div class="progress-bar-container" aria-hidden="true"><div id="studentProgressBar" class="progress-bar" aria-hidden="true"></div></div>
+
+      <form id="studentSignupForm" novalidate>
+        <!-- STEP 0: Basic Info -->
+        <div class="form-step active" data-step="0">
+          <div class="name-row">
+            <div class="name-field">
+              <label class="required">First Name</label>
+              <div class="input-wrapper"><input type="text" id="name" placeholder="First Name" /></div>
+            </div>
+            <div class="name-field">
+              <label class="required">Last Name</label>
+              <div class="input-wrapper"><input type="text" id="last-name" placeholder="Last Name" /></div>
+            </div>
+          </div>
+
+          <label class="required">Father's Name</label>
+          <div class="input-wrapper"><input type="text" id="father-name" placeholder="Father's Name" /></div>
+
+          <label class="required">Email</label>
+          <div class="input-wrapper"><input type="email" name="email" autocomplete="email" placeholder="Email" id="student-email" /></div>
+
+          <label class="required">Gender</label>
+          <div class="input-wrapper">
+            <div class="custom-dropdown" id="genderDropdown" tabindex="0" aria-haspopup="listbox" role="combobox" aria-expanded="false">
+              <div class="selected" aria-live="polite"><span>Select Gender</span> <i class='bx bx-chevron-down dropdown-icon' aria-hidden="true"></i></div>
+              <ul class="dropdown-options" role="listbox" aria-label="Gender options">
+                <li role="option" data-value="">Select Gender</li>
+                <li role="option" data-value="Male">Male</li>
+                <li role="option" data-value="Female">Female</li>
+              </ul>
+              <input type="hidden" id="student-gender" />
+            </div>
+          </div>
+
+          <!-- UPDATED: Date of Birth (student) - 3-select UI + hidden input 'student-dob' -->
+          <label>Date of Birth</label>
+          <div class="input-wrapper">
+            <div class="dob-row" aria-label="Student date of birth" role="group">
+              <select id="student-dob-day" class="dob-select-small" aria-label="Day"><option value="">Day</option></select>
+              <select id="student-dob-month" class="dob-select-medium" aria-label="Month"><option value="">Month</option></select>
+              <select id="student-dob-year" class="dob-select-year" aria-label="Year"><option value="">Year</option></select>
+            </div>
+            <input type="hidden" id="student-dob" aria-hidden="true" />
+          </div>
+        </div>
+
+        <!-- STEP 1: Credentials -->
+        <div class="form-step" data-step="1">
+          <label class="required">Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="password" placeholder="Password" />
+            <button type="button" class="toggle-password" aria-label="Toggle password"><i class='bx bx-show' aria-hidden="true"></i></button>
+          </div>
+          <ul id="password-checklist" class="checklist hidden" aria-hidden="true">
+            <li id="length-check-student"><i class='bx bx-x-circle icon' aria-hidden="true"></i> Minimum 6 characters</li>
+            <li id="uppercase-check-student"><i class='bx bx-x-circle icon' aria-hidden="true"></i> At least one uppercase letter</li>
+            <li id="number-check-student"><i class='bx bx-x-circle icon' aria-hidden="true"></i> At least one number</li>
+          </ul>
+
+          <label class="required">Confirm Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="confirm-password" placeholder="Confirm Password" />
+            <button type="button" class="toggle-password" aria-label="Toggle confirm password"><i class='bx bx-show' aria-hidden="true"></i></button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Details -->
+        <div class="form-step" data-step="2">
+          <label>Institution (School Name)</label>
+          <div class="input-wrapper"><input type="text" id="institution" placeholder="Institution (School Name)" /></div>
+
+          <label class="required">Grade</label>
+          <div class="input-wrapper"><input type="text" placeholder="Grade" id="grade" /></div>
+
+          <label class="required">Phone</label>
+          <div class="input-wrapper"><input type="tel" placeholder="Phone Number" id="phone" /></div>
+
+          <label class="required">Address</label>
+          <div class="input-wrapper"><input type="text" placeholder="Address" id="address" /></div>
+
+          <!-- NEW: Student Mode of Education (below address) -->
+          <label class="required" style="margin-top:8px;">Mode of Education</label>
+          <div id="studentAvailabilityInline" class="inline-grid" style="margin-bottom:12px;"></div>
+          <input type="hidden" id="student-availability" />
+
+          <!-- NEW: Student Province / District / City (below mode) -->
+          <label class="required" style="margin-top:8px;">Province</label>
+          <div id="studentProvinceDropdown" class="search-dropdown" aria-haspopup="listbox">
+            <input type="search" id="studentProvinceSearch" placeholder="Search province..." autocomplete="off" />
+            <div class="options" id="studentProvinceOptions" role="listbox"></div>
+          </div>
+          <input type="hidden" id="student-province" />
+
+          <div id="studentDistrictWrap" style="margin-top:12px;">
+            <div id="studentDistrictHelper" class="helper-text">Select province to show districts</div>
+            <div id="studentDistrictDropdown" class="search-dropdown hidden" style="margin-top:8px;">
+              <input type="search" id="studentDistrictSearch" placeholder="Search district..." autocomplete="off" />
+              <div class="options" id="studentDistrictOptions" role="listbox"></div>
+            </div>
+          </div>
+          <input type="hidden" id="student-district" />
+
+          <div id="studentCityWrap" style="margin-top:12px;">
+            <div id="studentCityHelper" class="helper-text">Select district to show cities</div>
+            <div id="studentCityDropdown" class="search-dropdown hidden" style="margin-top:8px;">
+              <input type="search" id="studentCitySearch" placeholder="Search city..." autocomplete="off" />
+              <div class="options" id="studentCityOptions" role="listbox"></div>
+            </div>
+          </div>
+          <input type="hidden" id="student-city" />
+        </div>
+
+        <div class="form-buttons" aria-hidden="false">
+          <button type="button" id="studentPrev" class="btn btn-secondary" disabled>Back</button>
+          <button type="button" id="studentNext" class="btn btn-primary" disabled>Next</button>
+        </div>
+
+        <div class="already-login">
+          Already have an account? <a href="login.html">Login</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- TEACHER -->
+    <div class="signup-form" id="teacher-form" aria-hidden="true">
+      <h2>Teacher Registration</h2>
+      <ul class="stepper">
+        <li class="step active"><span class="step-number">1</span> <span class="step-text">Basic Info</span></li>
+        <li class="step"><span class="step-number">2</span> <span class="step-text">Credentials</span></li>
+        <li class="step"><span class="step-number">3</span> <span class="step-text">Details</span></li>
+      </ul>
+      <div class="progress-bar-container"><div id="teacherProgressBar" class="progress-bar"></div></div>
+
+      <form id="teacherSignupForm" novalidate>
+        <!-- STEP 0: Basic Info -->
+        <div class="form-step active" data-step="0">
+          <div class="name-row">
+            <div class="name-field">
+              <label class="required">First Name</label>
+              <div class="input-wrapper"><input type="text" id="teacher-name" placeholder="First Name"/></div>
+            </div>
+            <div class="name-field">
+              <label class="required">Last Name</label>
+              <div class="input-wrapper"><input type="text" placeholder="Last Name" id="teacher-last-name"/></div>
+            </div>
+          </div>
+
+          <label class="required">Father's Name</label>
+          <div class="input-wrapper"><input type="text" id="teacher-father-name" placeholder="Father's Name"/></div>
+
+          <label class="required">Email</label>
+          <div class="input-wrapper"><input type="email" placeholder="Email" id="teacher-email"/></div>
+
+          <label class="required">Gender</label>
+          <div class="input-wrapper">
+            <div class="custom-dropdown" id="teacherGenderDropdown" tabindex="0" aria-haspopup="listbox" role="combobox" aria-expanded="false">
+              <div class="selected" aria-live="polite"><span>Select Gender</span> <i class='bx bx-chevron-down dropdown-icon' aria-hidden="true"></i></div>
+              <ul class="dropdown-options" role="listbox">
+                <li role="option" data-value="">Select Gender</li>
+                <li role="option" data-value="Male">Male</li>
+                <li role="option" data-value="Female">Female</li>
+                <li role="option" data-value="Other">Other</li>
+              </ul>
+              <input type="hidden" id="teacher-gender" />
+            </div>
+          </div>
+
+          <!-- UPDATED: Date of Birth (teacher) - 3-select UI + hidden input 'teacher-dob' -->
+          <label>Date of Birth</label>
+          <div class="input-wrapper">
+            <div class="dob-row" aria-label="Teacher date of birth" role="group">
+              <select id="teacher-dob-day" class="dob-select-small" aria-label="Day"><option value="">Day</option></select>
+              <select id="teacher-dob-month" class="dob-select-medium" aria-label="Month"><option value="">Month</option></select>
+              <select id="teacher-dob-year" class="dob-select-year" aria-label="Year"><option value="">Year</option></select>
+            </div>
+            <input type="hidden" id="teacher-dob" aria-hidden="true" />
+          </div>
+        </div>
+
+        <!-- STEP 1: Credentials + CNIC -->
+        <div class="form-step" data-step="1">
+          <label class="required">Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="teacher-password" placeholder="Password" />
+            <button type="button" class="toggle-password" aria-label="Toggle teacher password"><i class='bx bx-show' aria-hidden="true"></i></button>
+          </div>
+          <ul id="password-checklist-teacher" class="checklist hidden" aria-hidden="true">
+            <li id="length-check-teacher"><i class='bx bx-x-circle icon' aria-hidden="true"></i> Minimum 6 characters</li>
+            <li id="uppercase-check-teacher"><i class='bx bx-x-circle icon' aria-hidden="true"></i> At least one uppercase letter</li>
+            <li id="number-check-teacher"><i class='bx bx-x-circle icon' aria-hidden="true"></i> At least one number</li>
+          </ul>
+
+          <label class="required">Confirm Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="teacher-confirm-password" placeholder="Confirm Password" />
+            <button type="button" class="toggle-password" aria-label="Toggle teacher confirm password"><i class='bx bx-show' aria-hidden="true"></i></button>
+          </div>
+
+          <label class="required">CNIC (xxxxx-xxxxxxx-x)</label>
+          <div class="input-wrapper"><input type="text" id="teacher-cnic" placeholder="CNIC Number" /></div>
+        </div>
+
+        <!-- STEP 2: Details (everything visible here) -->
+        <div class="form-step" data-step="2">
+          <label class="required">Education</label>
+          <div class="input-wrapper"><input type="text" placeholder="Education" id="teacher-education"/></div>
+
+          <label class="required">Experience (years)</label>
+          <div class="input-wrapper">
+            <!-- REPLACED: experience input -> custom dropdown with options 1-14 and 15+ -->
+            <div class="custom-dropdown" id="teacherExperienceDropdown" tabindex="0" aria-haspopup="listbox" role="combobox" aria-expanded="false">
+              <div class="selected" aria-live="polite"><span>Select experience</span> <i class='bx bx-chevron-down dropdown-icon' aria-hidden="true"></i></div>
+              <ul class="dropdown-options" role="listbox" aria-label="Experience options">
+                <li role="option" data-value="">Select experience</li>
+                <li role="option" data-value="1">1 year</li>
+                <li role="option" data-value="2">2 years</li>
+                <li role="option" data-value="3">3 years</li>
+                <li role="option" data-value="4">4 years</li>
+                <li role="option" data-value="5">5 years</li>
+                <li role="option" data-value="6">6 years</li>
+                <li role="option" data-value="7">7 years</li>
+                <li role="option" data-value="8">8 years</li>
+                <li role="option" data-value="9">9 years</li>
+                <li role="option" data-value="10">10 years</li>
+                <li role="option" data-value="11">11 years</li>
+                <li role="option" data-value="12">12 years</li>
+                <li role="option" data-value="13">13 years</li>
+                <li role="option" data-value="14">14 years</li>
+                <li role="option" data-value="15+">15+ years</li>
+              </ul>
+              <!-- keep the same id 'teacher-experience' (hidden) so existing JS validation & submit continue to work -->
+              <input type="hidden" id="teacher-experience" />
+            </div>
+          </div>
+
+          <label class="required">Phone</label>
+          <div class="input-wrapper"><input type="tel" placeholder="Phone Number" id="teacher-phone"/></div>
+
+          <label class="required">Address</label>
+          <div class="input-wrapper"><input type="text" placeholder="Address" id="teacher-address"/></div>
+
+          <label class="required">Province</label>
+          <div id="provinceDropdown" class="search-dropdown" aria-haspopup="listbox">
+            <input type="search" id="provinceSearch" placeholder="Search province..." autocomplete="off" />
+            <div class="options" id="provinceOptions" role="listbox"></div>
+          </div>
+          <input type="hidden" id="province" />
+
+          <div id="districtWrap" style="margin-top:12px;">
+            <div id="districtHelper" class="helper-text">Select province to show districts</div>
+            <div id="districtDropdown" class="search-dropdown hidden" style="margin-top:8px;">
+              <input type="search" id="districtSearch" placeholder="Search district..." autocomplete="off" />
+              <div class="options" id="districtOptions" role="listbox"></div>
+            </div>
+          </div>
+          <input type="hidden" id="district" />
+
+          <div id="cityWrap" style="margin-top:12px;">
+            <div id="cityHelper" class="helper-text">Select district to show cities</div>
+            <div id="cityDropdown" class="search-dropdown hidden" style="margin-top:8px;">
+              <input type="search" id="citySearch" placeholder="Search city..." autocomplete="off" />
+              <div class="options" id="cityOptions" role="listbox"></div>
+            </div>
+          </div>
+          <input type="hidden" id="city" />
+
+          <label class="required">Gender Preference</label>
+          <div class="input-wrapper">
+            <div class="custom-dropdown" id="genderPreferenceDropdown" tabindex="0" aria-haspopup="listbox" role="combobox" aria-expanded="false">
+              <div class="selected" aria-live="polite"><span>Select Gender</span> <i class='bx bx-chevron-down dropdown-icon' aria-hidden="true"></i></div>
+              <ul class="dropdown-options" role="listbox">
+                <li role="option" data-value="Other">Any</li>
+                <li role="option" data-value="Male">Male</li>
+                <li role="option" data-value="Female">Female</li>
+              </ul>
+              <input type="hidden" id="teacher-gender-preference" />
+            </div>
+          </div>
+
+          <label class="required">Mode of Education</label>
+          <div id="availabilityInline" class="inline-grid" style="margin-bottom:12px;"></div>
+          <input type="hidden" id="availability" />
+          <div id="availabilityRatesContainer" class="rates-grid" aria-live="polite"></div>
+
+          <label class="required">Education System</label>
+          <div id="eduOptionsInline" class="inline-grid edu-options-grid" aria-hidden="false"></div>
+          <input type="hidden" id="education-system" />
+
+          <label class="required">Grade</label>
+          <div id="gradeOptionsInline" class="inline-grid grade-options-grid"></div>
+          <input type="hidden" id="selected-grades" />
+
+          <label class="required">Subjects</label>
+          <div class="small-muted">Select main subjects (based on selected grade(s)). For Nursery/K.G./1-4 the single option will be "All subjects".</div>
+
+          <div id="mainSubjectsInline" class="inline-grid" style="margin-top:12px;"></div>
+          <div style="margin-top:12px;">
+            <button id="toggleOtherSubjects" class="pill hidden" type="button">Other Subjects</button>
+          </div>
+          <div id="otherSubjectsInline" class="subject-options-grid hidden" style="margin-top:12px;"></div>
+
+          <input type="hidden" id="subject-dropdown" />
+
+          <label class="required" style="margin-top:12px;">Bio</label>
+          <div class="input-wrapper"><textarea id="teacher-bio" rows="4" placeholder="Write a short bio about yourself. (max 4 lines)"></textarea></div>
+        </div>
+
+        <div class="form-buttons" aria-hidden="false">
+          <button type="button" id="teacherPrev" class="btn btn-secondary" disabled>Back</button>
+          <button type="button" id="teacherNext" class="btn btn-primary" disabled>Next</button>
+        </div>
+
+        <div class="already-login">
+          Already have an account? <a href="login.html">Login</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCxSWsGeg1WXZjUpbSsjzEkn5pakKXMBA4",
+      authDomain: "psep-website.firebaseapp.com",
+      databaseURL: "https://psep-website-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "psep-website",
+      storageBucket: "psep-website.appspot.com",
+      messagingSenderId: "442114191361",
+      appId: "1:442114191361:web:5444bbab58205267ea1000"
+    };
+    
+    let db;
+    
+    try { 
+      firebase.initializeApp(firebaseConfig); 
+      db = firebase.database();
+    } catch(e) {
+      console.error("Error initializing Firebase:", e);
+    }
+  </script>
+
+  <script>
+  (function () {
+    /* ---------- EMBEDDED PROVINCE DATA (full list you provided) ---------- */
+    const EMBEDDED_PROVINCE_DATA = [
+      {
+        name: 'Punjab', code: 'PB', districts: [
+          { name: 'Lahore', cities: ['Lahore', 'Model Town', 'Gulberg', 'Johar Town', 'DHA'] },
+          { name: 'Gujranwala', cities: ['Gujranwala', 'Wazirabad', 'Kamoke'] },
+          { name: 'Faisalabad', cities: ['Faisalabad', 'Jaranwala', 'Tandlianwala'] },
+          { name: 'Rawalpindi', cities: ['Rawalpindi', 'Gujar Khan', 'Taxila', 'Murree'] },
+          { name: 'Multan', cities: ['Multan', 'Khanewal', 'Lodhran'] },
+          { name: 'Sialkot', cities: ['Sialkot', 'Daska', 'Sambrial'] },
+          { name: 'Sargodha', cities: ['Sargodha', 'Bhera', 'Kot Momin'] },
+          { name: 'Sheikhupura', cities: ['Sheikhupura', 'Ferozewala'] },
+          { name: 'Bahawalpur', cities: ['Bahawalpur', 'Bahawalnagar'] },
+          { name: 'Sahiwal', cities: ['Sahiwal', 'Chichawatni', 'Okara'] },
+          { name: 'Jhang', cities: ['Jhang', 'Shorkot', 'Ahmed Pur Sial'] },
+          { name: 'Gujrat', cities: ['Gujrat', 'Kharian', 'Sarai Alamgir'] },
+          { name: 'Narowal', cities: ['Narowal', 'Shakargarh'] },
+          { name: 'Okara', cities: ['Okara', 'Renala Khurd'] },
+          { name: 'Pakpattan', cities: ['Pakpattan', 'Arifwala'] },
+          { name: 'Chiniot', cities: ['Chiniot', 'Bhawana'] },
+          { name: 'Hafizabad', cities: ['Hafizabad'] },
+          { name: 'Mandi Bahauddin', cities: ['Mandi Bahauddin', 'Phalia'] },
+          { name: 'Toba Tek Singh', cities: ['Toba Tek Singh', 'Kamalia'] },
+          { name: 'Khushab', cities: ['Khushab', 'Jauharabad'] },
+          { name: 'Bhakkar', cities: ['Bhakkar', 'Darya Khan'] },
+          { name: 'Vehari', cities: ['Vehari', 'Burewala'] },
+          { name: 'Dera Ghazi Khan', cities: ['Dera Ghazi Khan', 'Muzaffargarh', 'Kot Addu'] },
+          { name: 'Mianwali', cities: ['Mianwali', 'Piplan'] },
+          { name: 'Attock', cities: ['Attock', 'Hazro'] },
+          { name: 'Chakwal', cities: ['Chakwal', 'Talagang', 'Kallar Kahar'] },
+          { name: 'Jhelum', cities: ['Jhelum', 'Pind Dadan Khan'] },
+          { name: 'Layyah', cities: ['Layyah', 'Karor Lal Esan'] },
+          { name: 'Muzaffargarh', cities: ['Muzaffargarh', 'Alipur'] },
+          { name: 'Rahim Yar Khan', cities: ['Rahim Yar Khan', 'Khanpur'] },
+        ],
+      },
+      {
+        name: 'Sindh', code: 'SD', districts: [
+          { name: 'Karachi', cities: ['Karachi', 'Clifton', 'Gulshan', 'Korangi', 'Malir'] },
+          { name: 'Hyderabad', cities: ['Hyderabad', 'Latifabad', 'Qasimabad'] },
+          { name: 'Sukkur', cities: ['Sukkur', 'Rohri'] },
+          { name: 'Larkana', cities: ['Larkana', 'Shahdadkot'] },
+          { name: 'Shaheed Benazirabad', cities: ['Nawabshah', 'Sakrand'] },
+          { name: 'Mirpurkhas', cities: ['Mirpurkhas'] },
+          { name: 'Jacobabad', cities: ['Jacobabad'] },
+          { name: 'Khairpur', cities: ['Khairpur'] },
+          { name: 'Shikarpur', cities: ['Shikarpur'] },
+          { name: 'Thatta', cities: ['Thatta', 'Keti Bandar'] },
+          { name: 'Badin', cities: ['Badin'] },
+          { name: 'Dadu', cities: ['Dadu'] },
+          { name: 'Sanghar', cities: ['Sanghar', 'Tando Adam'] },
+          { name: 'Kashmore', cities: ['Kashmore'] },
+          { name: 'Qambar Shahdadkot', cities: ['Qambar', 'Shahdadkot'] },
+          { name: 'Umerkot', cities: ['Umerkot'] },
+          { name: 'Tando Allahyar', cities: ['Tando Allahyar'] },
+          { name: 'Tando Muhammad Khan', cities: ['Tando Muhammad Khan'] },
+        ],
+      },
+      {
+        name: 'Khyber Pakhtunkhwa', code: 'KP', districts: [
+          { name: 'Peshawar', cities: ['Peshawar'] },
+          { name: 'Mardan', cities: ['Mardan'] },
+          { name: 'Swat', cities: ['Mingora', 'Saidu Sharif'] },
+          { name: 'Kohat', cities: ['Kohat'] },
+          { name: 'Abbottabad', cities: ['Abbottabad'] },
+          { name: 'Dera Ismail Khan', cities: ['Dera Ismail Khan'] },
+          { name: 'Nowshera', cities: ['Nowshera'] },
+          { name: 'Swabi', cities: ['Swabi'] },
+          { name: 'Bannu', cities: ['Bannu'] },
+          { name: 'Mansehra', cities: ['Mansehra'] },
+          { name: 'Haripur', cities: ['Haripur'] },
+          { name: 'Charsadda', cities: ['Charsadda'] },
+          { name: 'Chitral', cities: ['Chitral', 'Drosh'] },
+          { name: 'Karak', cities: ['Karak'] },
+          { name: 'Lakki Marwat', cities: ['Lakki Marwat'] },
+          { name: 'Tank', cities: ['Tank'] },
+          { name: 'Hangu', cities: ['Hangu'] },
+          { name: 'Malakand', cities: ['Batkhela'] },
+          { name: 'Khyber', cities: ['Landikotal'] },
+          { name: 'Bajaur', cities: ['Khar'] },
+          { name: 'Kurram', cities: ['Parachinar'] },
+          { name: 'Orakzai', cities: ['Ghiljo', 'Nisatta'] },
+        ],
+      },
+      {
+        name: 'Balochistan', code: 'BL', districts: [
+          { name: 'Quetta', cities: ['Quetta', 'Sariab'] },
+          { name: 'Turbat', cities: ['Turbat'] },
+          { name: 'Khuzdar', cities: ['Khuzdar'] },
+          { name: 'Gwadar', cities: ['Gwadar'] },
+          { name: 'Hub', cities: ['Hub'] },
+          { name: 'Chaman', cities: ['Chaman'] },
+          { name: 'Sibi', cities: ['Sibi'] },
+          { name: 'Zhob', cities: ['Zhob'] },
+          { name: 'Lasbela', cities: ['Uthal', 'Hub'] },
+          { name: 'Kalat', cities: ['Kalat'] },
+          { name: 'Nushki', cities: ['Nushki'] },
+          { name: 'Jaffarabad', cities: ['Jaffarabad', 'Dera Allah Yar'] },
+          { name: 'Kech', cities: ['Kech (Turbat)'] },
+          { name: 'Awaran', cities: ['Awaran'] },
+          { name: 'Kharan', cities: ['Kharan'] },
+        ],
+      },
+      {
+        name: 'Gilgit-Baltistan', code: 'GB', districts: [
+          { name: 'Gilgit', cities: ['Gilgit'] },
+          { name: 'Skardu', cities: ['Skardu'] },
+          { name: 'Hunza', cities: ['Aliabad (Hunza)'] },
+          { name: 'Ghizer', cities: ['Gahkuch'] },
+          { name: 'Ghanche', cities: ['Khaplu'] },
+          { name: 'Diamer', cities: ['Chilas'] },
+        ],
+      },
+      {
+        name: 'Azad Jammu & Kashmir', code: 'AJK', districts: [
+          { name: 'Muzaffarabad', cities: ['Muzaffarabad'] },
+          { name: 'Mirpur', cities: ['Mirpur'] },
+          { name: 'Kotli', cities: ['Kotli'] },
+          { name: 'Poonch', cities: ['Rawalakot'] },
+          { name: 'Bhimber', cities: ['Bhimber'] },
+          { name: 'Hattian Bala', cities: ['Hattian Bala'] },
+          { name: 'Neelum', cities: ['Athmuqam'] },
+          { name: 'Sudhnati', cities: ['Pallandri'] },
+        ],
+      },
+      { name: 'Islamabad Capital Territory', code: 'ICT', districts: [{ name: 'Islamabad', cities: ['Islamabad'] }] },
+      { name: 'Capital', code: 'CAP', districts: [{ name: 'Islamabad', cities: ['Islamabad'] }] },
+    ];
+
+    /* ---------- Helpers: loader & toast ---------- */
+    const toastEl = document.getElementById('toast');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    function showLoader(show) {
+      if (!loadingOverlay) return;
+      if (show) { 
+        loadingOverlay.classList.remove('hidden');
+        loadingOverlay.classList.add('show'); 
+        loadingOverlay.setAttribute('aria-hidden','false'); 
+      } else { 
+        loadingOverlay.classList.remove('show'); 
+        // keep the 'hidden' class to ensure it is display:none after hide
+        loadingOverlay.classList.add('hidden');
+        loadingOverlay.setAttribute('aria-hidden','true'); 
+      }
+    }
+    function showToast(message, type='success') {
+      if (!toastEl) return;
+      const icons = {
+        success: {icon:"<i class='bx bx-check-circle'></i>", label:"Success"},
+        error: {icon:"<i class='bx bx-x-circle'></i>", label:"Error"},
+        info: {icon:"<i class='bx bx-info-circle'></i>", label:"Info"},
+        warning: {icon:"<i class='bx bx-error-circle'></i>", label:"Warning"}
+      };
+      const meta = icons[type] || icons.success;
+      clearTimeout(window._toastTimer);
+      toastEl.className = '';
+      void toastEl.offsetWidth;
+      toastEl.classList.add('show','toast-' + type);
+      toastEl.innerHTML = '<button class="toast-close" id="toastClose" aria-label="Close">&times;</button>'
+        + '<div class="toast-header">' + meta.icon + ' <span class="label">' + meta.label + '</span></div>'
+        + '<div class="toast-message">' + message + '</div>'
+        + '<div class="toast-timer" id="toastTimer"></div>';
+      const closeBtn = document.getElementById('toastClose');
+      if (closeBtn) closeBtn.addEventListener('click', dismissToast);
+      const timerBar = document.getElementById('toastTimer');
+      if (timerBar) { timerBar.style.transition = 'none'; timerBar.style.width='100%'; void timerBar.offsetWidth; timerBar.style.transition='width 5s linear'; timerBar.style.width='0%'; }
+      window._toastTimer = setTimeout(dismissToast, 5000);
+      showLoader(false);
+    }
+    function dismissToast() { clearTimeout(window._toastTimer); if (!toastEl) return; toastEl.classList.remove('show'); setTimeout(()=>{ toastEl.className=''; toastEl.innerHTML=''; },250); }
+
+    /* ---------- ID helper ---------- */
+    function pad(n,w){ const s=String(n); return s.length>=w ? s : new Array(w-s.length+1).join('0') + s; }
+    function getNextCustomId(role){
+      if (!window.firebase || !firebase.database) return Promise.resolve({ customId: (role==='student'?'STU':'TCH') + '00000001', nextNumber: 1 });
+
+      const counterPath = role==='student' ? 'counters/students' : 'counters/teachers';
+      const prefix = role==='student' ? 'STU' : 'TCH';
+      return new Promise((resolve,reject) => {
+        // Use psep-website Firebase for counter (original behavior)
+        db.ref(counterPath).once('value', snapshot => {
+          if (!snapshot.exists()) db.ref(counterPath).set(0);
+          db.ref(counterPath).transaction(curr => (curr===null?0:curr)+1, (err, committed, snap2) => {
+            if (err) return reject(err);
+            if (!committed) return reject(new Error('Counter not committed'));
+            const nextNum = snap2.val();
+            resolve({ customId: prefix + pad(nextNum,8), nextNumber: nextNum });
+          });
+        });
+      });
+    }
+
+    /* ---------- helper: calculate age from YYYY-MM-DD date string ---------- */
+    function calculateAgeFromDOB(dobStr) {
+      if (!dobStr) return null;
+      const parts = dobStr.split('-');
+      if (parts.length < 3) return null;
+      const dob = new Date(dobStr + 'T00:00:00');
+      if (isNaN(dob.getTime())) return null;
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+      return (age >= 0) ? age : null;
+    }
+
+    /* ---------- Multi-step core ---------- */
+    function initMultiStep(formEl, prevBtn, nextBtn, barEl, validateFn, submitFn) {
+      if (!formEl) return;
+      const steps = Array.from(formEl.querySelectorAll('.form-step'));
+      const parent = formEl.closest('.signup-form');
+      const indicators = parent ? Array.from(parent.querySelectorAll('.step')) : [];
+      let step = 0;
+
+      function findWrapper(el){
+        if(!el) return null;
+        return el.closest('.input-wrapper, .name-field, .field, .custom-dropdown, .search-dropdown') || el;
+      }
+
+      function showInlineError(el, msg) {
+        if (!el) return;
+        clearInlineError(el);
+        el.classList.add('input-error');
+        const div = document.createElement('div');
+        div.className = 'error-message';
+        div.textContent = msg;
+        const wrapper = findWrapper(el);
+        if (wrapper) wrapper.insertAdjacentElement('afterend', div);
+        else el.insertAdjacentElement('afterend', div);
+      }
+
+      function clearInlineError(el) {
+        if (!el) return;
+        el.classList.remove('input-error');
+        const wrapper = findWrapper(el) || el;
+        const next = wrapper.nextElementSibling;
+        if (next && next.classList && next.classList.contains('error-message')) next.remove();
+      }
+
+      function update() {
+        steps.forEach((s,i)=> {
+          s.classList.toggle('active', i===step);
+          if (i === step) {
+            s.style.animation = 'fadeIn 0.3s ease-out';
+          }
+        });
+        
+        indicators.forEach((s,i)=> {
+          s.classList.toggle('active', i<=step);
+          if (i === step) {
+            s.querySelector('.step-number').style.transform = 'scale(1.1)';
+          } else {
+            s.querySelector('.step-number').style.transform = '';
+          }
+        });
+        
+        if (barEl) barEl.style.width = (((step+1)/steps.length) * 100) + '%';
+        if (prevBtn) prevBtn.disabled = step===0;
+        const validNow = validateFn(showInlineError, clearInlineError, ()=>step, ()=>formEl);
+        if (nextBtn) {
+          nextBtn.disabled = !validNow;
+          nextBtn.textContent = (step === steps.length-1 ? 'Submit' : 'Next');
+          nextBtn.style.backgroundColor = nextBtn.disabled ? '#cccccc' : '#4FB377';
+        }
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', ()=> { 
+        if (step>0) { 
+          step--; 
+          update(); 
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } 
+      });
+      
+      if (nextBtn) nextBtn.addEventListener('click', async ()=> {
+        // pressed visual
+        nextBtn.classList.add('loading');
+        setTimeout(()=> nextBtn.classList.remove('loading'), 220);
+
+        const isValid = validateFn(showInlineError, clearInlineError, ()=>step, ()=>formEl);
+        if (!isValid) { showToast('Please fill in all required fields correctly.', 'error'); return; }
+        if (step < steps.length-1) { 
+          step++; 
+          update(); 
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        else { 
+          // final submit: show loader and call submitFn, but DO NOT disable the submit button (keep enabled per request)
+          try {
+            showLoader(true); 
+            await submitFn(formEl); 
+            // intentionally do NOT programmatically disable the submit button here (user requested it remains enabled)
+          } catch (err) {
+            // submitFn already handles errors and hides loader
+            console.error('submit error', err);
+          } finally {
+            // leave enabling/disabling to validation logic and submitFn (we do not force-disable)
+            // ensure loader hidden is handled by submitFn finally
+          }
+        }
+      });
+
+      formEl.querySelectorAll('input, select, textarea, .custom-dropdown').forEach(i=>{
+        let hasFocused = false;
+        i.addEventListener('focus', ()=> hasFocused = true);
+        i.addEventListener('input', ()=> { 
+          if (hasFocused) { 
+            i.dataset.touched = 'true'; 
+            validateFn(()=>{}, ()=>{}, ()=>step, ()=>formEl); 
+            update(); 
+          } 
+        });
+        i.addEventListener('blur', ()=> { 
+          if (hasFocused) { 
+            i.dataset.touched = 'true'; 
+            validateFn(()=>{}, ()=>{}, ()=>step, ()=>formEl); 
+            update(); 
+          } 
+        });
+      });
+
+      update();
+    }
+
+    /* ---------- Student & Teacher submit handlers ---------- */
+    async function submitStudentForm(form) {
+      const dobVal = (document.getElementById('student-dob') ? document.getElementById('student-dob').value : '');
+      const ageVal = calculateAgeFromDOB(dobVal);
+      const studentData = {
+        firstName: (document.getElementById('name').value || '').trim(),
+        lastName: (document.getElementById('last-name').value || '').trim(),
+        fathersName: (document.getElementById('father-name').value || '').trim(),
+        email: (document.getElementById('student-email').value || '').trim(),
+        gender: (document.getElementById('student-gender').value || '').trim(),
+        password: (document.getElementById('password').value || '').trim(),
+        grade: (document.getElementById('grade').value || '').trim(),
+        phone: (document.getElementById('phone').value || '').trim(),
+        address: (document.getElementById('address').value || '').trim(),
+        institution: (document.getElementById('institution') ? (document.getElementById('institution').value||'') : '').trim(),
+        registrationDate: new Date().toISOString(),
+        // student-specific additions
+        availability: (document.getElementById('student-availability')?document.getElementById('student-availability').value:'').trim(),
+        province: (document.getElementById('student-province')?document.getElementById('student-province').value:'').trim(),
+        district: (document.getElementById('student-district')?document.getElementById('student-district').value:'').trim(),
+        city: (document.getElementById('student-city')?document.getElementById('student-city').value:'').trim()
+      };
+
+      // If a valid DOB was provided, save age as a string like "25"
+      if (ageVal !== null) {
+        studentData.age = String(ageVal);
+      }
+
+      try {
+        if (window.firebase && firebase.auth) {
+          const cred = await firebase.auth().createUserWithEmailAndPassword(studentData.email, studentData.password);
+          await cred.user.updateProfile({ displayName: (studentData.firstName + ' ' + studentData.lastName).trim() });
+          const next = await getNextCustomId('student');
+          const customId = next.customId;
+          const profile = Object.assign({ role: 'student', authUid: cred.user.uid, userId: cred.user.uid, customId }, studentData);
+          
+          // Save to Firebase
+          if (db) {
+            await db.ref('users/' + cred.user.uid).set(profile);
+            await db.ref('students/' + customId).set(profile);
+          }
+        }
+        showToast('Successfully signed up, going to Login now', 'success');
+        form.reset();
+        form.querySelectorAll('.error-message').forEach(el=>el.remove());
+        form.querySelectorAll('.input-error').forEach(el=>el.classList.remove('input-error'));
+        form.querySelectorAll('input').forEach(i=>delete i.dataset.touched);
+        setTimeout(()=> window.location.href = 'login.html', 2000);
+      } catch (err) {
+        console.error('Error submitting student:', err);
+        showToast('Registration failed: ' + (err && err.message ? err.message : String(err)), 'error');
+      } finally { showLoader(false); }
+    }
+
+    async function submitTeacherForm(form) {
+      const dobVal = (document.getElementById('teacher-dob') ? document.getElementById('teacher-dob').value : '');
+      const ageVal = calculateAgeFromDOB(dobVal);
+
+      const availabilityEl = document.getElementById('availability');
+      const availabilityRates = {};
+      (availabilityEl && availabilityEl.value ? availabilityEl.value : '').split(',').map(s=>s.trim()).filter(Boolean).forEach(mode => {
+        const slug = mode.replace(/\s+/g,'-').replace(/[^\w-]/g,'').toLowerCase();
+        const rate1 = document.getElementById('rate-' + slug + '-1h');
+        const rate2 = document.getElementById('rate-' + slug + '-2h');
+        availabilityRates[mode] = {
+          oneHour: rate1 ? (rate1.value || '').trim() : '',
+          twoHour: rate2 ? (rate2.value || '').trim() : ''
+        };
+      });
+
+      const teacherData = {
+        firstName: (document.getElementById('teacher-name').value || '').trim(),
+        lastName: (document.getElementById('teacher-last-name').value || '').trim(),
+        fathersName: (document.getElementById('teacher-father-name').value || '').trim(),
+        email: (document.getElementById('teacher-email').value || '').trim(),
+        gender: (document.getElementById('teacher-gender').value || '').trim(),
+        password: (document.getElementById('teacher-password').value || '').trim(),
+        cnic: (document.getElementById('teacher-cnic').value || '').trim(),
+        educationSystem: (document.getElementById('education-system').value || '').trim(),
+        experience: (document.getElementById('teacher-experience').value || '').trim(),
+        // ---------- ADDED: save education field ----------
+        education: (document.getElementById('teacher-education') ? (document.getElementById('teacher-education').value || '') : '').trim(),
+        availabilityRates: availabilityRates,
+        phone: (document.getElementById('teacher-phone').value || '').trim(),
+        address: (document.getElementById('teacher-address').value || '').trim(),
+        province: (document.getElementById('province').value || '').trim(),
+        district: (document.getElementById('district').value || '').trim(),
+        city: (document.getElementById('city').value || '').trim(),
+        bio: (document.getElementById('teacher-bio').value || '').trim(),
+        genderPreference: (document.getElementById('teacher-gender-preference').value || '').trim(),
+        gradesTaught: (document.getElementById('selected-grades').value || '').trim().split(',').map(s=>s.trim()).filter(Boolean),
+        subjectsTaught: (document.getElementById('subject-dropdown').value || '').trim().split(',').map(s=>s.trim()).filter(Boolean),
+        availability: availabilityEl ? ((availabilityEl.value || '').trim()) : '',
+        registrationDate: new Date().toISOString()
+      };
+
+      // If a valid DOB was provided, save age as a string like "25"
+      if (ageVal !== null) {
+        teacherData.age = String(ageVal);
+      }
+
+      try {
+        if (window.firebase && firebase.auth) {
+          const cred = await firebase.auth().createUserWithEmailAndPassword(teacherData.email, teacherData.password);
+          await cred.user.updateProfile({ displayName: (teacherData.firstName + ' ' + teacherData.lastName).trim() });
+          const next = await getNextCustomId('teacher');
+          const customId = next.customId;
+          const profile = Object.assign({ role:'teacher', authUid: cred.user.uid, userId: cred.user.uid, customId }, teacherData);
+          
+          // Save to Firebase
+          if (db) {
+            await db.ref('users/' + cred.user.uid).set(profile);
+            await db.ref('teachers/' + customId).set(profile);
+          }
+        }
+        showToast('Successfully signed up, going to Login now', 'success');
+        form.reset();
+        form.querySelectorAll('.error-message').forEach(el=>el.remove());
+        form.querySelectorAll('.input-error').forEach(el=>el.classList.remove('input-error'));
+        form.querySelectorAll('input').forEach(i=>delete i.dataset.touched);
+        if (window.refreshMainSubjects) window.refreshMainSubjects([]); 
+        if (window.refreshOtherSubjects) window.refreshOtherSubjects([]); 
+        setTimeout(()=> window.location.href = 'login.html', 2000);
+      } catch (err) {
+        console.error('Error submitting teacher:', err);
+        showToast('Registration failed: ' + (err && err.message ? err.message : String(err)), 'error');
+      } finally { showLoader(false); }
+    }
+
+    /* ---------- Validation ---------- */
+    function validateStudent(show, clear, getStep, getForm) {
+      const step = getStep();
+      const form = getForm();
+      const btn = document.getElementById('studentNext');
+      let valid = true;
+
+      if (step === 0) {
+        const name = form.querySelector('#name'), last = form.querySelector('#last-name'), fathersName = form.querySelector('#father-name'), email = form.querySelector('#student-email'), gender = form.querySelector('#student-gender');
+        if (name) { if (!name.value.trim()) { if (name.dataset.touched) show(name, 'Required'); valid=false; } else clear(name); }
+        if (last) { if (!last.value.trim()) { if (last.dataset.touched) show(last, 'Required'); valid=false; } else clear(last); }
+        if (fathersName) { if (!fathersName.value.trim()) { if (fathersName.dataset.touched) show(fathersName, 'Required'); valid=false; } else clear(fathersName); }
+        if (email) {
+          if (!email.value.trim()) { valid=false; if (email.dataset.touched) show(email,'Required'); }
+          else { const re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/; if (!re.test(email.value.trim())) { if (email.dataset.touched) show(email,'Please enter a valid email'); valid=false; } else clear(email); }
+        }
+        if (gender) { if (!gender.value) { if (gender.dataset.touched) show(document.getElementById('genderDropdown'),'Required'); valid=false; } else clear(document.getElementById('genderDropdown')); }
+      } else if (step === 1) {
+        const pass = form.querySelector('#password'), con = form.querySelector('#confirm-password');
+        if (pass) {
+          if (!pass.value.trim()) { valid=false; if (pass.dataset.touched) show(pass,'Required'); }
+          else { const okLen = pass.value.length>=6, okUpper = /[A-Z]/.test(pass.value), okNum = /\d/.test(pass.value); if (!(okLen && okUpper && okNum)) { if (pass.dataset.touched) show(pass,'Password does not meet the requirements'); valid=false; } else clear(pass); }
+        }
+        if (con && pass) {
+          if (!con.value.trim()) { valid=false; if (con.dataset.touched) show(con,'Required'); }
+          else { if (con.value !== pass.value) { valid=false; if (con.dataset.touched) show(con,'Password and Confirm password do not match'); } else clear(con); }
+        }
+      } else if (step === 2) {
+        const grade = form.querySelector('#grade'), phone = form.querySelector('#phone'), addr = form.querySelector('#address');
+        if (grade) { if (!grade.value.trim()) { if (grade.dataset.touched) show(grade,'Required'); valid=false; } else clear(grade); }
+        if (phone) { const pr=/^\d{11}$/; if (!pr.test(phone.value.trim())) { if (phone.dataset.touched) show(phone,'Phone number must be 11 digits'); valid=false; } else clear(phone); }
+        if (addr) { if (!addr.value.trim()) { if (addr.dataset.touched) show(addr,'Required'); valid=false; } else clear(addr); }
+
+        // ---------- NEW: require province/district/city ----------
+        const provHidden = document.getElementById('student-province');
+        const distHidden = document.getElementById('student-district');
+        const cityHidden = document.getElementById('student-city');
+        const provTrigger = document.getElementById('studentProvinceDropdown');
+        const distTrigger = document.getElementById('studentDistrictDropdown');
+        const cityTrigger = document.getElementById('studentCityDropdown');
+
+        if (!provHidden || !provHidden.value.trim()) {
+          valid = false;
+          if (provHidden && provHidden.dataset.touched === 'true') show(provTrigger, 'Required');
+        } else if (provTrigger) clear(provTrigger);
+
+        if (!distHidden || !distHidden.value.trim()) {
+          valid = false;
+          if (distHidden && distHidden.dataset.touched === 'true') show(distTrigger, 'Required');
+        } else if (distTrigger) clear(distTrigger);
+
+        if (!cityHidden || !cityHidden.value.trim()) {
+          valid = false;
+          if (cityHidden && cityHidden.dataset.touched === 'true') show(cityTrigger, 'Required');
+        } else if (cityTrigger) clear(cityTrigger);
+      }
+
+      if (btn) { btn.disabled = !valid; btn.style.backgroundColor = valid ? '#4FB377' : '#cccccc'; }
+      return valid;
+    }
+
+    function validateTeacher(show, clear, getStep, getForm) {
+      const step = getStep();
+      const form = getForm();
+      const btn = document.getElementById('teacherNext');
+      let valid = true;
+
+      if (step === 0) {
+        const fields = ['teacher-name','teacher-last-name','teacher-father-name','teacher-email','teacher-gender'];
+        fields.forEach(id => {
+          const el = form.querySelector('#'+id);
+          if (el) { if (!el.value.trim()) { if (el.dataset.touched) show(el,'Required'); valid=false; } else clear(el); }
+        });
+        const emailEl = form.querySelector('#teacher-email');
+        if (emailEl) {
+          const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!re.test(emailEl.value.trim())) { if (emailEl.dataset.touched) show(emailEl,'Please enter a Valid Email'); valid=false; } else clear(emailEl);
+        }
+      } else if (step === 1) {
+        const p = form.querySelector('#teacher-password'), c = form.querySelector('#teacher-confirm-password'), cn = form.querySelector('#teacher-cnic');
+        if (p) {
+          const okLen = p.value.length>=6, okUpper = /[A-Z]/.test(p.value), okNum = /\d/.test(p.value);
+          if (!(okLen && okUpper && okNum)) { if (p.dataset.touched) show(p,'Password does not meet the requirements'); valid=false; } else clear(p);
+        }
+        if (c && p) { if (c.value !== p.value) { if (c.dataset.touched) show(c,'Password and Confirm password do not match'); valid=false; } else clear(c); }
+        if (cn) {
+          const digits = cn.value.replace(/\D/g,'');
+          if (!cn.value.trim()) { valid = false; } else { if (digits.length < 13) { valid=false; if (cn.dataset.touched) show(cn,'CNIC must be 13 digits'); } else clear(cn); }
+        }
+      } else if (step === 2) {
+        const required = ['teacher-education','teacher-experience','teacher-phone','teacher-address','teacher-gender-preference'];
+        required.forEach(id => {
+          const el = form.querySelector('#'+id);
+          if (el) {
+            const empty = !el.value.trim();
+            if (empty) { valid = false; if (el.dataset.touched === 'true') show(el,'Required'); }
+            else clear(el);
+          }
+        });
+
+        const phone = form.querySelector('#teacher-phone');
+        if (phone) {
+          const pr = /^\d{11}$/;
+          if (!pr.test(phone.value.trim())) { valid=false; if (phone.dataset.touched==='true') show(phone,'Phone number must be 11 digits'); }
+          else clear(phone);
+        }
+
+        const eduHidden = document.getElementById('education-system'), gradeHidden = document.getElementById('selected-grades'), subjHidden = document.getElementById('subject-dropdown');
+        const eduTrigger = document.getElementById('eduOptionsInline'), gradeTrigger = document.getElementById('gradeOptionsInline'), subjectTrigger = document.getElementById('mainSubjectsInline');
+        if (!eduHidden || !eduHidden.value.trim()) { valid=false; if (eduHidden && eduHidden.dataset.touched==='true') show(eduTrigger,'Required'); }
+        else if (eduTrigger) clear(eduTrigger);
+
+        if (!gradeHidden || !gradeHidden.value.trim()) { valid=false; if (gradeHidden && gradeHidden.dataset.touched==='true') show(gradeTrigger,'Required'); }
+        else if (gradeTrigger) clear(gradeTrigger);
+
+        if (!subjHidden || !subjHidden.value.trim()) { valid=false; if (subjHidden && subjHidden.dataset.touched==='true') show(subjectTrigger,'Required'); }
+        else if (subjectTrigger) clear(subjectTrigger);
+
+        const availabilityHidden = document.getElementById('availability');
+        if (!availabilityHidden || !availabilityHidden.value.trim()) {
+          valid=false;
+          if (availabilityHidden && availabilityHidden.dataset.touched==='true') show(document.getElementById('availabilityInline'),'Please select at least one mode');
+        } else {
+          clear(document.getElementById('availabilityInline'));
+          const modes = (availabilityHidden.value||'').split(',').map(s=>s.trim()).filter(Boolean);
+          for (const m of modes) {
+            const slug = m.replace(/\s+/g,'-').replace(/[^\w-]/g,'').toLowerCase();
+            const inp1 = document.getElementById('rate-' + slug + '-1h');
+            const inp2 = document.getElementById('rate-' + slug + '-2h');
+            if (!inp1 || !inp1.value.trim() || !/^\d+$/.test(inp1.value.trim())) {
+              valid = false;
+              if (inp1 && inp1.dataset.touched==='true') show(inp1,'Please enter a numeric monthly rate for ' + m + ' (1 hour)');
+            } else {
+              clear(inp1);
+            }
+            if (!inp2 || !inp2.value.trim() || !/^\d+$/.test(inp2.value.trim())) {
+              valid = false;
+              if (inp2 && inp2.dataset.touched==='true') show(inp2,'Please enter a numeric monthly rate for ' + m + ' (2 hour)');
+            } else {
+              clear(inp2);
+            }
+          }
+        }
+
+        // REQUIRE: bio must be filled before enabling submit (user requested)
+        const bioEl = form.querySelector('#teacher-bio');
+        if (bioEl) {
+          if (!bioEl.value.trim()) {
+            valid = false;
+            if (bioEl.dataset.touched === 'true') show(bioEl, 'Required');
+          } else {
+            clear(bioEl);
+          }
+        }
+      }
+
+      if (btn) { btn.disabled = !valid; btn.style.backgroundColor = valid ? '#4FB377' : '#cccccc'; }
+      return valid;
+    }
+
+    /* ---------- UI setup (dropdowns, toggles, lists) ---------- */
+    function setup() {
+      const studentForm = document.getElementById('studentSignupForm');
+      const teacherForm = document.getElementById('teacherSignupForm');
+
+      if (studentForm) initMultiStep(studentForm, document.getElementById('studentPrev'), document.getElementById('studentNext'), document.getElementById('studentProgressBar'), validateStudent, submitStudentForm);
+      if (teacherForm) initMultiStep(teacherForm, document.getElementById('teacherPrev'), document.getElementById('teacherNext'), document.getElementById('teacherProgressBar'), validateTeacher, submitTeacherForm);
+
+      // Toggle Student/Teacher
+      const showStudentBtn = document.getElementById('showStudent');
+      const showTeacherBtn = document.getElementById('showTeacher');
+      const sbox = document.getElementById('student-form'), tbox = document.getElementById('teacher-form');
+      if (showStudentBtn && showTeacherBtn && sbox && tbox) {
+        showStudentBtn.addEventListener('click', ()=> {
+          showStudentBtn.classList.add('active'); 
+          showTeacherBtn.classList.remove('active');
+          sbox.classList.add('active'); 
+          tbox.classList.remove('active');
+          sbox.setAttribute('aria-hidden','false'); 
+          tbox.setAttribute('aria-hidden','true');
+          const sf = document.getElementById('studentSignupForm'); 
+          if (sf) sf.querySelectorAll('input, select, textarea').forEach(i=>i.dispatchEvent(new Event('input')));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        showTeacherBtn.addEventListener('click', ()=> {
+          showTeacherBtn.classList.add('active'); 
+          showStudentBtn.classList.remove('active');
+          tbox.classList.add('active'); 
+          sbox.classList.remove('active');
+          tbox.setAttribute('aria-hidden','false'); 
+          sbox.setAttribute('aria-hidden','true');
+          const tf = document.getElementById('teacherSignupForm'); 
+          if (tf) tf.querySelectorAll('input, select, textarea').forEach(i=>i.dispatchEvent(new Event('input')));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // custom single-select dropdown behaviour
+      document.querySelectorAll('.custom-dropdown').forEach(dd=>{
+        const sel = dd.querySelector('.selected'), list = dd.querySelector('.dropdown-options'), hid = dd.querySelector('input[type=hidden]');
+        if (!sel || !list || !hid) return;
+
+        // Use pointerdown on the whole dropdown (not only .selected) so clicking anywhere inside the visible field opens/closes it.
+        // We avoid toggling when the user interacts with the options area.
+        dd.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('.dropdown-options')) return; // interacting with options — don't toggle here
+          // prevent default to avoid focus/blur flicker
+          e.preventDefault();
+          e.stopPropagation();
+          // close other dropdowns first
+          document.querySelectorAll('.custom-dropdown').forEach(x=>{ if (x!==dd) { x.classList.remove('open'); x.setAttribute('aria-expanded','false'); } });
+          // toggle current
+          const opening = !dd.classList.contains('open');
+          dd.classList.toggle('open', opening);
+          dd.setAttribute('aria-expanded', opening ? 'true' : 'false');
+          // mark to ignore the immediate click event that follows pointerdown (avoids double-toggle)
+          dd._ignoreNextClick = true;
+          setTimeout(()=> { dd._ignoreNextClick = false; }, 250);
+          // focus for keyboard users
+          try { dd.focus(); } catch(e){}
+        }, {passive: false});
+
+        // click fallback on the whole dd (useful for some browsers/devices)
+        dd.addEventListener('click', (e)=>{
+          e.stopPropagation();
+          if (dd._ignoreNextClick) {
+            dd._ignoreNextClick = false;
+            return;
+          }
+          if (e.target.closest('.dropdown-options')) return;
+          // close other dropdowns first
+          document.querySelectorAll('.custom-dropdown').forEach(x=>{ if (x!==dd) { x.classList.remove('open'); x.setAttribute('aria-expanded','false'); } });
+          const opening = !dd.classList.contains('open');
+          dd.classList.toggle('open', opening);
+          dd.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        });
+
+        // keep key handling on dd (enter / space toggle)
+        dd.addEventListener('keydown', (ev)=>{
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            // trigger click handler on dd which will toggle
+            dd.click();
+          }
+          if (ev.key === 'Escape') {
+            dd.classList.remove('open');
+            dd.setAttribute('aria-expanded','false');
+            try { dd.blur(); } catch(e){}
+          }
+        });
+
+        // clicking options sets value
+        list.querySelectorAll('li').forEach(li=>{
+          li.addEventListener('click', (ev)=>{
+            ev.stopPropagation();
+            const labelSpan = sel.querySelector('span');
+            if (labelSpan) labelSpan.textContent = li.textContent;
+            hid.value = li.dataset.value;
+            hid.dataset.touched = 'true';
+            dd.classList.remove('open');
+            dd.setAttribute('aria-expanded','false');
+            // validate containing form
+            const form = dd.closest('form');
+            if (form && form.id === 'studentSignupForm') validateStudent(()=>{}, ()=>{}, ()=>0, ()=>form);
+            if (form && form.id === 'teacherSignupForm') validateTeacher(()=>{}, ()=>{}, ()=>0, ()=>form);
+            // ensure change event is dispatched for hidden input listeners (if any)
+            try { hid.dispatchEvent(new Event('change')); } catch(e){}
+          });
+        });
+      });
+
+      // click-away for custom-dropdowns: close if click is outside dropdown
+      document.addEventListener('click', e => {
+        document.querySelectorAll('.custom-dropdown').forEach(dd => {
+          if (!dd.contains(e.target)) {
+            dd.classList.remove('open');
+            dd.setAttribute('aria-expanded','false');
+          }
+        });
+      });
+
+      // password toggles
+      document.querySelectorAll('.toggle-password').forEach(btn=>{
+        const icon = btn.querySelector('i');
+        const inp = btn.closest('.input-wrapper') ? btn.closest('.input-wrapper').querySelector('input') : null;
+        btn.addEventListener('click', e=>{
+          e.preventDefault();
+          if (!inp) return;
+          const showing = inp.type === 'text';
+          inp.type = showing ? 'password' : 'text';
+          if (icon) icon.className = (inp.type === 'text') ? 'bx bx-hide' : 'bx bx-show';
+          try { inp.focus(); } catch(e){}
+        });
+      });
+
+      /* Education systems + modes + grades + subjects logic */
+      const educationSystems = ["Cambridge","Federal Board","Oxford","Sindh board","KPK board"];
+      const eduContainer = document.getElementById('eduOptionsInline');
+      const educationSystemHiddenInput = document.getElementById('education-system');
+      if (eduContainer && educationSystemHiddenInput) {
+        eduContainer.innerHTML = '';
+        educationSystems.forEach(sys=> {
+          const btn = document.createElement('div');
+          btn.className = 'pill edu-option';
+          btn.textContent = sys;
+          btn.dataset.value = sys;
+          btn.addEventListener('click', ()=> {
+            btn.classList.toggle('active');
+            const active = Array.from(eduContainer.querySelectorAll('.edu-option.active')).map(x=>x.dataset.value);
+            educationSystemHiddenInput.value = active.join(', ');
+            educationSystemHiddenInput.dataset.touched = 'true';
+            if (document.getElementById('teacherSignupForm')) validateTeacher(()=>{}, ()=>{}, ()=>2, ()=>document.getElementById('teacherSignupForm'));
+          });
+          eduContainer.appendChild(btn);
+        });
+      }
+
+      // Modes
+      const modes = ["Home Tuition","One-to-One coaching","Online Classes","Physical Education"];
+      const availabilityContainer = document.getElementById('availabilityInline');
+      const availabilityHidden = document.getElementById('availability');
+      const availabilityRatesContainer = document.getElementById('availabilityRatesContainer');
+
+      function slugify(s){ return s.replace(/\s+/g,'-').replace(/[^\w-]/g,'').toLowerCase(); }
+
+      function renderRatesForSelectedModes() {
+        if (!availabilityRatesContainer) return;
+        availabilityRatesContainer.innerHTML = '';
+        const selected = (availabilityHidden.value || '').split(',').map(s=>s.trim()).filter(Boolean);
+        if (!selected.length) {
+          // nothing selected
+          return;
+        }
+        // Force single-column layout for the groups (user requested column layout)
+        availabilityRatesContainer.style.gridTemplateColumns = '1fr';
+
+        // 1 hour section (single label)
+        const label1 = document.createElement('div');
+        label1.className = 'small-muted';
+        label1.style.marginTop = '6px';
+        label1.textContent = 'Monthly / 1 hour / 5 days a week (PKR)';
+        availabilityRatesContainer.appendChild(label1);
+
+        // container for 1h inputs
+        const oneContainer = document.createElement('div');
+        oneContainer.style.display = 'grid';
+        oneContainer.style.gridTemplateColumns = '1fr';
+        oneContainer.style.gap = '10px';
+        oneContainer.style.marginTop = '8px';
+        availabilityRatesContainer.appendChild(oneContainer);
+
+        selected.forEach(mode => {
+          const slug = slugify(mode);
+          const wrapper = document.createElement('div'); wrapper.className = 'rate-wrapper';
+          const label = document.createElement('label'); label.setAttribute('for','rate-'+slug+'-1h');
+          // Only show the mode name beside the input (no repeated 'Monthly /...' label)
+          label.textContent = mode;
+          const input = document.createElement('input'); input.type='number'; input.id='rate-'+slug+'-1h'; input.placeholder = mode + ' monthly rate (1 hour)';
+          input.addEventListener('input', ()=> { input.dataset.touched='true'; if (document.getElementById('teacherSignupForm')) validateTeacher(()=>{}, ()=>{}, ()=>2, ()=>document.getElementById('teacherSignupForm')); });
+          wrapper.appendChild(label); wrapper.appendChild(input); oneContainer.appendChild(wrapper);
+        });
+
+        // 2 hour section (single label)
+        const label2 = document.createElement('div');
+        label2.className = 'small-muted';
+        label2.style.marginTop = '14px';
+        label2.textContent = 'Monthly / 2 hour / 5 days a week (PKR)';
+        availabilityRatesContainer.appendChild(label2);
+
+        const twoContainer = document.createElement('div');
+        twoContainer.style.display = 'grid';
+        twoContainer.style.gridTemplateColumns = '1fr';
+        twoContainer.style.gap = '10px';
+        twoContainer.style.marginTop = '8px';
+        availabilityRatesContainer.appendChild(twoContainer);
+
+        selected.forEach(mode => {
+          const slug = slugify(mode);
+          const wrapper = document.createElement('div'); wrapper.className = 'rate-wrapper';
+          const label = document.createElement('label'); label.setAttribute('for','rate-'+slug+'-2h');
+          label.textContent = mode;
+          const input = document.createElement('input'); input.type='number'; input.id='rate-'+slug+'-2h'; input.placeholder = mode + ' monthly rate (2 hour)';
+          input.addEventListener('input', ()=> { input.dataset.touched='true'; if (document.getElementById('teacherSignupForm')) validateTeacher(()=>{}, ()=>{}, ()=>2, ()=>document.getElementById('teacherSignupForm')); });
+          wrapper.appendChild(label); wrapper.appendChild(input); twoContainer.appendChild(wrapper);
+        });
+
+        // ensure last wrapper in twoContainer receives the requested extra margin-bottom (in case CSS selector doesn't pick up)
+        try {
+          const lastWrapper = twoContainer.querySelector('.rate-wrapper:last-child');
+          if (lastWrapper) lastWrapper.style.marginBottom = '10px';
+        } catch(e){}
+      }
+
+      if (availabilityContainer && availabilityHidden) {
+        availabilityContainer.innerHTML = '';
+        modes.forEach(mode=>{
+          const d = document.createElement('div');
+          d.className = 'pill';
+          d.textContent = mode;
+          d.dataset.value = mode;
+          d.addEventListener('click', ()=> {
+            d.classList.toggle('active');
+            const selected = Array.from(availabilityContainer.querySelectorAll('.pill.active')).map(x=>x.dataset.value);
+            availabilityHidden.value = selected.join(', ');
+            availabilityHidden.dataset.touched = 'true';
+            renderRatesForSelectedModes();
+            if (document.getElementById('teacherSignupForm')) validateTeacher(()=>{}, ()=>{}, ()=>2, ()=>document.getElementById('teacherSignupForm'));
+          });
+          availabilityContainer.appendChild(d);
+        });
+      }
+
+      // STUDENT: Mode of Education (simple pill selection, no rates)
+      const studentModes = ["Home Tuition","One-to-One coaching","Online Classes","Physical Education"];
+      const studentAvailabilityContainer = document.getElementById('studentAvailabilityInline');
+      const studentAvailabilityHidden = document.getElementById('student-availability');
+      if (studentAvailabilityContainer && studentAvailabilityHidden) {
+        studentAvailabilityContainer.innerHTML = '';
+        studentModes.forEach(mode=>{
+          const d = document.createElement('div');
+          d.className = 'pill';
+          d.textContent = mode;
+          d.dataset.value = mode;
+          d.addEventListener('click', ()=> {
+            d.classList.toggle('active');
+            const selected = Array.from(studentAvailabilityContainer.querySelectorAll('.pill.active')).map(x=>x.dataset.value);
+            studentAvailabilityHidden.value = selected.join(', ');
+            studentAvailabilityHidden.dataset.touched = 'true';
+            // no rates for student; do not change other state
+          });
+          studentAvailabilityContainer.appendChild(d);
+        });
+      }
+
+      // Grades
+      const gradeList = ["Nursery","K.G.","1-4","5-8","Matric - Science","Matric - Computer","Matric - Arts","FSc - Pre-Engineering","FSc - Pre-Medical","ICS","I.Com","F.A.","O Levels","A Levels"];
+      const gradeContainer = document.getElementById('gradeOptionsInline');
+      const selectedGradesHiddenInput = document.getElementById('selected-grades');
+
+      if (gradeContainer && selectedGradesHiddenInput) {
+        gradeContainer.innerHTML = '';
+        gradeList.forEach(g=>{
+          const d = document.createElement('div');
+          d.className = 'pill grade-option';
+          d.textContent = g;
+          d.dataset.value = g;
+          d.addEventListener('click', ()=>{
+            d.classList.toggle('active');
+            const selected = Array.from(gradeContainer.querySelectorAll('.grade-option.active')).map(x=>x.dataset.value);
+            selectedGradesHiddenInput.value = selected.join(', ');
+            selectedGradesHiddenInput.dataset.touched = 'true';
+            if (window.refreshMainSubjects) window.refreshMainSubjects(selected);
+            if (document.getElementById('teacherSignupForm')) validateTeacher(()=>{}, ()=>{}, ()=>2, ()=>document.getElementById('teacherSignupForm'));
+          });
+          gradeContainer.appendChild(d);
+        });
+      }
+
+      /* Subjects pools + logic */
+      const MAIN_SUBJECT_POOL = ['Mathematics','English','Urdu','Islamiat','Pakistan Studies','Science','Physics','Chemistry','Biology','Computer Science','History','Geography','Accounting','Economics','Business Studies','Home Economics','Fine Art','Music','English Language','English Literature','Further Mathematics','Art & Design','Psychology','Sociology','Environmental Awareness / EVS'];
+      const OTHER_SUBJECT_POOL = ['Civics','Education','Food & Nutrition','Clothing & Textile','Military Science','Persian','Arabic','Punjabi','Physical Education','Statistics','Principles of Accounting','Islamic Studies (Advanced)','Health & Physical Education','Model Drawing','Environmental Studies'];
+      const GRADE_SUBJECT_MAP = {
+        Nursery:['English','Urdu','Mathematics','Environmental Awareness / EVS','Fine Art','Music','Islamiat'],
+        'K.G.':['English','Urdu','Mathematics','Environmental Awareness / EVS','Fine Art','Music','Islamiat'],
+        '1-4':['English','Urdu','Mathematics','Science','Environmental Awareness / EVS','Fine Art','Music','Islamiat'],
+        '5-8':['Mathematics','English','Urdu','Science','Pakistan Studies','Computer Science','History','Geography','Islamiat'],
+        'Matric - Science':['Mathematics','Physics','Chemistry','Biology','English','Urdu','Islamiat','Pakistan Studies','Computer Science'],
+        'Matric - Computer':['Computer Science','Mathematics','English','Urdu','Islamiat','Pakistan Studies','Science'],
+        'Matric - Arts':['Urdu','English','Pakistan Studies','Islamiat','History','Geography','Fine Art','Music'],
+        'FSc - Pre-Engineering':['Mathematics','Physics','Chemistry','Further Mathematics','English','Urdu','Islamiat','Pakistan Studies'],
+        'FSc - Pre-Medical':['Biology','Chemistry','Physics','English','Urdu','Islamiat','Pakistan Studies'],
+        ICS:['Computer Science','Mathematics','English','Urdu','Islamiat','Pakistan Studies','Statistics'],
+        'I.Com':['Accounting','Economics','Business Studies','English','Urdu','Islamiat','Pakistan Studies'],
+        'F.A.':['English','Urdu','Islamiat','Pakistan Studies','Psychology','Sociology','Fine Art'],
+        'O Levels':['English Language','English Literature','Mathematics','Physics','Chemistry','Biology','Computer Science','History','Geography','Art & Design'],
+        'A Levels':['Mathematics','Further Mathematics','Physics','Chemistry','Biology','Computer Science','English Literature','Psychology','Sociology','Economics']
+      };
+      const EARLY_GRADES = ['Nursery','K.G.','1-4'];
+      const mainSubjectsContainer = document.getElementById('mainSubjectsInline');
+      const otherSubjectsContainer = document.getElementById('otherSubjectsInline');
+      const subjectHiddenInput = document.getElementById('subject-dropdown');
+      const toggleOtherBtn = document.getElementById('toggleOtherSubjects');
+
+      function getEarlyGradesUnion() {
+        const set = new Set();
+        for (const g of EARLY_GRADES) {
+          const arr = GRADE_SUBJECT_MAP[g] || [];
+          for (const s of arr) set.add(s);
+        }
+        const ordered = MAIN_SUBJECT_POOL.filter((s)=> set.has(s));
+        const remaining = Array.from(set).filter((s)=> !MAIN_SUBJECT_POOL.includes(s));
+        return [...ordered, ...remaining];
+      }
+
+      function computeDisplayedSubjectsForGrades(grades) {
+        if (!grades || grades.length === 0) return [];
+        const hasEarly = grades.some((g)=> EARLY_GRADES.includes(g));
+        const onlyEarly = grades.every((g)=> EARLY_GRADES.includes(g));
+        if (onlyEarly) return ['All subjects'];
+        const higherGrades = grades.filter((g)=> !EARLY_GRADES.includes(g));
+        const set = new Set();
+        for (const g of higherGrades) {
+          const arr = GRADE_SUBJECT_MAP[g] || [];
+          for (const s of arr) {
+            if (MAIN_SUBJECT_POOL.includes(s)) set.add(s);
+          }
+        }
+        const higherOrdered = MAIN_SUBJECT_POOL.filter((s)=> set.has(s));
+        if (hasEarly) return ['All subjects', ...higherOrdered];
+        return higherOrdered;
+      }
+
+      function updateHiddenSubjects() {
+        const mainActive = Array.from(mainSubjectsContainer.querySelectorAll('.subject-option.active')).map(x=>x.dataset.value);
+        const otherActive = Array.from(otherSubjectsContainer.querySelectorAll('.other-subject.active')).map(x=>x.dataset.value);
+        let finalMain = [];
+        if (mainActive.indexOf('All subjects') !== -1) finalMain = getEarlyGradesUnion();
+        else finalMain = mainActive.slice();
+        const combined = Array.from(new Set([...finalMain, ...otherActive]));
+        subjectHiddenInput.value = combined.join(', ');
+        subjectHiddenInput.dataset.touched = 'true';
+        const anyMain = mainActive.length > 0;
+        if (anyMain) { otherSubjectsContainer.classList.add('hidden'); toggleOtherBtn.classList.add('hidden'); }
+      }
+
+      function refreshMainSubjects(selectedGrades) {
+        const grades = Array.isArray(selectedGrades) ? selectedGrades : (selectedGrades ? String(selectedGrades).split(',').map(s=>s.trim()).filter(Boolean): []);
+        const displayed = computeDisplayedSubjectsForGrades(grades).slice(0,25);
+        if (!mainSubjectsContainer) return;
+        mainSubjectsContainer.innerHTML = '';
+        if (displayed.length === 0) {
+          mainSubjectsContainer.innerHTML = '<div class="small-muted">Select grade(s) to see subjects.</div>';
+          subjectHiddenInput.value = '';
+          subjectHiddenInput.dataset.touched = 'true';
+          toggleOtherBtn.classList.add('hidden'); otherSubjectsContainer.classList.add('hidden');
+          if (document.getElementById('teacherSignupForm')) validateTeacher(()=>{}, ()=>{}, ()=>2, ()=>document.getElementById('teacherSignupForm'));
+          return;
+        }
+        for (const s of displayed) {
+          const pill = document.createElement('div');
+          pill.className = 'pill subject-option';
+          pill.textContent = s;
+          pill.dataset.value = s;
+          pill.addEventListener('click', ()=>{
+            pill.classList.toggle('active');
+            const anyMainActive = mainSubjectsContainer.querySelector('.subject-option.active') !== null;
+            if (anyMainActive) { otherSubjectsContainer.classList.add('hidden'); toggleOtherBtn.classList.add('hidden'); }
+            else {
+              const anyGradeGE5 = grades.some(g=> !EARLY_GRADES.includes(g));
+              if (!anyGradeGE5) toggleOtherBtn.classList.remove('hidden');
+            }
+            updateHiddenSubjects();
+            if (document.getElementById('teacherSignupForm')) validateTeacher(()=>{}, ()=>{}, ()=>2, ()=>document.getElementById('teacherSignupForm'));
+          });
+          mainSubjectsContainer.appendChild(pill);
+        }
+        updateHiddenSubjects();
+        const anyGradeGE5 = grades.some(g=> !EARLY_GRADES.includes(g));
+        const anyMainActiveNow = mainSubjectsContainer.querySelector('.subject-option.active') !== null;
+        if (anyGradeGE5 || anyMainActiveNow) { toggleOtherBtn.classList.add('hidden'); otherSubjectsContainer.classList.add('hidden'); }
+        else toggleOtherBtn.classList.remove('hidden');
+      }
+
+      function refreshOtherSubjects(preselected) {
+        if (!otherSubjectsContainer) return;
+        otherSubjectsContainer.innerHTML = '';
+        for (const s of OTHER_SUBJECT_POOL) {
+          const btn = document.createElement('div');
+          btn.className = 'pill other-subject';
+          btn.textContent = s;
+          btn.dataset.value = s;
+          btn.addEventListener('click', ()=>{
+            btn.classList.toggle('active');
+            updateHiddenSubjects();
+            if (document.getElementById('teacherSignupForm')) validateTeacher(()=>{}, ()=>{}, ()=>2, ()=>document.getElementById('teacherSignupForm'));
+          });
+          otherSubjectsContainer.appendChild(btn);
+        }
+        const current = Array.isArray(preselected) ? preselected : (String(preselected||'').split(',').map(s=>s.trim()).filter(Boolean) || []);
+        otherSubjectsContainer.querySelectorAll('.other-subject').forEach(x=> { if (current.indexOf(x.dataset.value)!==-1) x.classList.add('active'); });
+      }
+
+      window.refreshMainSubjects = refreshMainSubjects;
+      window.refreshOtherSubjects = refreshOtherSubjects;
+      refreshMainSubjects([]);
+      refreshOtherSubjects([]);
+      if (toggleOtherBtn && otherSubjectsContainer) {
+        toggleOtherBtn.addEventListener('click', ()=> {
+          if (toggleOtherBtn.classList.contains('hidden')) return;
+          otherSubjectsContainer.classList.toggle('hidden');
+        });
+      }
+
+      /* CNIC formatting */
+      const cnic = document.getElementById('teacher-cnic');
+      if (cnic) {
+        cnic.addEventListener('focus', ()=> cnic.dataset.touched = 'true');
+        cnic.addEventListener('input', e=>{
+          var digits = e.target.value.replace(/\D/g,'').slice(0,13);
+          var formatted = digits;
+          if (digits.length > 5) {
+            formatted = digits.slice(0,5) + '-' + digits.slice(5);
+            if (digits.length > 12) formatted = digits.slice(0,5) + '-' + digits.slice(5,12) + '-' + digits.slice(12);
+          }
+          e.target.value = formatted;
+          if (cnic.dataset.touched === 'true') {
+            const wrapper = cnic.closest('.input-wrapper') || cnic;
+            const next = wrapper.nextElementSibling; if (next && next.classList && next.classList.contains('error-message')) next.remove();
+            if (digits.length === 0) { const div = document.createElement('div'); div.className='error-message'; div.textContent='Required'; wrapper.insertAdjacentElement('afterend', div); }
+            else if (digits.length < 13) { const div = document.createElement('div'); div.className='error-message'; div.textContent='CNIC must be 13 digits'; wrapper.insertAdjacentElement('afterend', div); }
+          }
+          if (document.getElementById('teacherSignupForm')) validateTeacher(()=>{}, ()=>{}, ()=>1, ()=>document.getElementById('teacherSignupForm'));
+        });
+      }
+
+      /* Province / District / City using embedded data for TEACHER (existing) */
+      const provinceOptionsEl = document.getElementById('provinceOptions');
+      const provinceSearch = document.getElementById('provinceSearch');
+      const provinceHidden = document.getElementById('province');
+      const provinceDropdown = document.getElementById('provinceDropdown');
+
+      function populateProvinceOptions(filter='') {
+        if (!provinceOptionsEl) return;
+        provinceOptionsEl.innerHTML = '';
+        const filtered = EMBEDDED_PROVINCE_DATA.filter(p => p.name.toLowerCase().includes((filter||'').toLowerCase()));
+        if (filtered.length === 0) {
+          const noDiv = document.createElement('div'); noDiv.className = 'option'; noDiv.textContent = 'No results'; provinceOptionsEl.appendChild(noDiv);
+        } else {
+          filtered.forEach(p=> {
+            const div = document.createElement('div'); div.className='option'; div.textContent = p.name;
+            div.addEventListener('click', () => {
+              provinceHidden.value = p.name; provinceHidden.dataset.touched='true'; provinceSearch.value = p.name;
+              provinceOptionsEl.classList.remove('show');
+              populateDistrictOptions();
+              document.getElementById('districtDropdown').classList.remove('hidden'); document.getElementById('districtHelper').classList.add('hidden');
+              document.getElementById('district').value=''; document.getElementById('city').value=''; document.getElementById('cityDropdown').classList.add('hidden'); document.getElementById('cityHelper').classList.remove('hidden');
+              if (document.getElementById('teacherSignupForm')) validateTeacher(()=>{}, ()=>{}, ()=>2, ()=>document.getElementById('teacherSignupForm'));
+            });
+            provinceOptionsEl.appendChild(div);
+          });
+        }
+        provinceOptionsEl.classList.add('show');
+      }
+      if (provinceSearch) {
+        provinceSearch.addEventListener('input', (e)=> populateProvinceOptions(e.target.value));
+        provinceSearch.addEventListener('focus', ()=> populateProvinceOptions(provinceSearch.value || ''));
+      }
+
+      const districtOptionsEl = document.getElementById('districtOptions'), districtSearch = document.getElementById('districtSearch'), districtHidden = document.getElementById('district');
+      function populateDistrictOptions(filter='') {
+        if (!districtOptionsEl) return;
+        districtOptionsEl.innerHTML = '';
+        const pName = provinceHidden.value;
+        const pObj = EMBEDDED_PROVINCE_DATA.find(x=>x.name===pName);
+        if (!pObj || !pObj.districts) { document.getElementById('districtDropdown').classList.add('hidden'); document.getElementById('districtHelper').classList.remove('hidden'); return; }
+        const filtered = pObj.districts.filter(d => d.name.toLowerCase().includes((filter||'').toLowerCase()));
+        if (filtered.length === 0) {
+          const noDiv = document.createElement('div'); noDiv.className = 'option'; noDiv.textContent = 'No districts'; districtOptionsEl.appendChild(noDiv);
+        } else {
+          filtered.forEach(d=> {
+            const div = document.createElement('div'); div.className='option'; div.textContent=d.name;
+            div.addEventListener('click', () => {
+              districtHidden.value = d.name; districtHidden.dataset.touched='true'; districtSearch.value = d.name;
+              districtOptionsEl.classList.remove('show');
+              populateCityOptions();
+              document.getElementById('cityDropdown').classList.remove('hidden'); document.getElementById('cityHelper').classList.add('hidden'); document.getElementById('city').value='';
+              if (document.getElementById('teacherSignupForm')) validateTeacher(()=>{}, ()=>{}, ()=>2, ()=>document.getElementById('teacherSignupForm'));
+            });
+            districtOptionsEl.appendChild(div);
+          });
+        }
+        districtOptionsEl.classList.add('show');
+      }
+      if (districtSearch) {
+        districtSearch.addEventListener('input', (e)=> populateDistrictOptions(e.target.value));
+        districtSearch.addEventListener('focus', ()=> populateDistrictOptions(districtSearch.value || ''));
+      }
+
+      const cityOptionsEl = document.getElementById('cityOptions'), citySearch = document.getElementById('citySearch'), cityHidden = document.getElementById('city');
+      function populateCityOptions(filter='') {
+        if (!cityOptionsEl) return;
+        cityOptionsEl.innerHTML = '';
+        const pName = provinceHidden.value;
+        const dName = districtHidden.value;
+        const pObj = EMBEDDED_PROVINCE_DATA.find(x=>x.name===pName);
+        if (!pObj) { document.getElementById('cityDropdown').classList.add('hidden'); document.getElementById('cityHelper').classList.remove('hidden'); return; }
+        const dObj = pObj.districts.find(x=>x.name===dName);
+        if (!dObj || !dObj.cities) { document.getElementById('cityDropdown').classList.add('hidden'); document.getElementById('cityHelper').classList.remove('hidden'); return; }
+        const filtered = dObj.cities.filter(c => c.toLowerCase().includes((filter||'').toLowerCase()));
+        if (filtered.length === 0) {
+          const noDiv = document.createElement('div'); noDiv.className = 'option'; noDiv.textContent='No cities'; cityOptionsEl.appendChild(noDiv);
+        } else {
+          filtered.forEach(c=> {
+            const div = document.createElement('div'); div.className='option'; div.textContent=c;
+            div.addEventListener('click', ()=> { cityHidden.value = c; cityHidden.dataset.touched='true'; citySearch.value=c; cityOptionsEl.classList.remove('show'); if (document.getElementById('teacherSignupForm')) validateTeacher(()=>{}, ()=>{}, ()=>2, ()=>document.getElementById('teacherSignupForm')); });
+            cityOptionsEl.appendChild(div);
+          });
+        }
+        cityOptionsEl.classList.add('show');
+      }
+      if (citySearch) {
+        citySearch.addEventListener('input', (e)=> populateCityOptions(e.target.value));
+        citySearch.addEventListener('focus', ()=> populateCityOptions(citySearch.value || ''));
+      }
+
+      // click-away for search-dropdowns to hide options (teacher)
+      document.addEventListener('click', function(e){
+        if (provinceDropdown && !provinceDropdown.contains(e.target) && provinceOptionsEl) provinceOptionsEl.classList.remove('show');
+        const districtDropdown = document.getElementById('districtDropdown');
+        if (districtDropdown && !districtDropdown.contains(e.target) && districtOptionsEl) districtOptionsEl.classList.remove('show');
+        const cityDropdown = document.getElementById('cityDropdown');
+        if (cityDropdown && !cityDropdown.contains(e.target) && cityOptionsEl) cityOptionsEl.classList.remove('show');
+      });
+
+      // initial district/city states for teacher
+      if (!provinceHidden.value) {
+        document.getElementById('districtDropdown').classList.add('hidden'); document.getElementById('districtHelper').classList.remove('hidden');
+        document.getElementById('cityDropdown').classList.add('hidden'); document.getElementById('cityHelper').classList.remove('hidden');
+      } else populateDistrictOptions();
+
+      /* ---------- STUDENT: Province/District/City using embedded data (new student fields) ---------- */
+      const spProvinceOptionsEl = document.getElementById('studentProvinceOptions');
+      const spProvinceSearch = document.getElementById('studentProvinceSearch');
+      const spProvinceHidden = document.getElementById('student-province');
+      const spProvinceDropdown = document.getElementById('studentProvinceDropdown');
+
+      function populateStudentProvinceOptions(filter='') {
+        if (!spProvinceOptionsEl) return;
+        spProvinceOptionsEl.innerHTML = '';
+        const filtered = EMBEDDED_PROVINCE_DATA.filter(p => p.name.toLowerCase().includes((filter||'').toLowerCase()));
+        if (filtered.length === 0) {
+          const noDiv = document.createElement('div'); noDiv.className = 'option'; noDiv.textContent = 'No results'; spProvinceOptionsEl.appendChild(noDiv);
+        } else {
+          filtered.forEach(p=> {
+            const div = document.createElement('div'); div.className='option'; div.textContent = p.name;
+            div.addEventListener('click', () => {
+              spProvinceHidden.value = p.name; spProvinceHidden.dataset.touched='true'; spProvinceSearch.value = p.name;
+              spProvinceOptionsEl.classList.remove('show');
+              populateStudentDistrictOptions();
+              document.getElementById('studentDistrictDropdown').classList.remove('hidden'); document.getElementById('studentDistrictHelper').classList.add('hidden');
+              document.getElementById('student-district').value=''; document.getElementById('student-city').value=''; document.getElementById('studentCityDropdown').classList.add('hidden'); document.getElementById('studentCityHelper').classList.remove('hidden');
+              // VALIDATE STUDENT (province chosen) -> step 2
+              if (document.getElementById('studentSignupForm')) validateStudent(()=>{}, ()=>{}, ()=>2, ()=>document.getElementById('studentSignupForm'));
+            });
+            spProvinceOptionsEl.appendChild(div);
+          });
+        }
+        spProvinceOptionsEl.classList.add('show');
+      }
+      if (spProvinceSearch) {
+        spProvinceSearch.addEventListener('input', (e)=> populateStudentProvinceOptions(e.target.value));
+        spProvinceSearch.addEventListener('focus', ()=> populateStudentProvinceOptions(spProvinceSearch.value || ''));
+      }
+
+      const spDistrictOptionsEl = document.getElementById('studentDistrictOptions'), spDistrictSearch = document.getElementById('studentDistrictSearch'), spDistrictHidden = document.getElementById('student-district');
+      function populateStudentDistrictOptions(filter='') {
+        if (!spDistrictOptionsEl) return;
+        spDistrictOptionsEl.innerHTML = '';
+        const pName = spProvinceHidden.value;
+        const pObj = EMBEDDED_PROVINCE_DATA.find(x=>x.name===pName);
+        if (!pObj || !pObj.districts) { document.getElementById('studentDistrictDropdown').classList.add('hidden'); document.getElementById('studentDistrictHelper').classList.remove('hidden'); return; }
+        const filtered = pObj.districts.filter(d => d.name.toLowerCase().includes((filter||'').toLowerCase()));
+        if (filtered.length === 0) {
+          const noDiv = document.createElement('div'); noDiv.className='option'; noDiv.textContent='No districts'; spDistrictOptionsEl.appendChild(noDiv);
+        } else {
+          filtered.forEach(d=> {
+            const div = document.createElement('div'); div.className='option'; div.textContent=d.name;
+            div.addEventListener('click', () => {
+              spDistrictHidden.value = d.name; spDistrictHidden.dataset.touched='true'; spDistrictSearch.value = d.name;
+              spDistrictOptionsEl.classList.remove('show');
+              populateStudentCityOptions();
+              document.getElementById('studentCityDropdown').classList.remove('hidden'); document.getElementById('studentCityHelper').classList.add('hidden'); document.getElementById('student-city').value='';
+              // VALIDATE STUDENT (district chosen)
+              if (document.getElementById('studentSignupForm')) validateStudent(()=>{}, ()=>{}, ()=>2, ()=>document.getElementById('studentSignupForm'));
+            });
+            spDistrictOptionsEl.appendChild(div);
+          });
+        }
+        spDistrictOptionsEl.classList.add('show');
+      }
+      if (spDistrictSearch) {
+        spDistrictSearch.addEventListener('input', (e)=> populateStudentDistrictOptions(e.target.value));
+        spDistrictSearch.addEventListener('focus', ()=> populateStudentDistrictOptions(spDistrictSearch.value || ''));
+      }
+
+      const spCityOptionsEl = document.getElementById('studentCityOptions'), spCitySearch = document.getElementById('studentCitySearch'), spCityHidden = document.getElementById('student-city');
+      function populateStudentCityOptions(filter='') {
+        if (!spCityOptionsEl) return;
+        spCityOptionsEl.innerHTML = '';
+        const pName = spProvinceHidden.value;
+        const dName = spDistrictHidden.value;
+        const pObj = EMBEDDED_PROVINCE_DATA.find(x=>x.name===pName);
+        if (!pObj) { document.getElementById('studentCityDropdown').classList.add('hidden'); document.getElementById('studentCityHelper').classList.remove('hidden'); return; }
+        const dObj = pObj.districts.find(x=>x.name===dName);
+        if (!dObj || !dObj.cities) { document.getElementById('studentCityDropdown').classList.add('hidden'); document.getElementById('studentCityHelper').classList.remove('hidden'); return; }
+        const filtered = dObj.cities.filter(c => c.toLowerCase().includes((filter||'').toLowerCase()));
+        if (filtered.length === 0) {
+          const noDiv = document.createElement('div'); noDiv.className='option'; noDiv.textContent='No cities'; spCityOptionsEl.appendChild(noDiv);
+        } else {
+          filtered.forEach(c=> {
+            const div = document.createElement('div'); div.className='option'; div.textContent=c;
+            div.addEventListener('click', ()=> { spCityHidden.value = c; spCityHidden.dataset.touched='true'; spCitySearch.value=c; spCityOptionsEl.classList.remove('show'); 
+              // VALIDATE STUDENT (city chosen)
+              if (document.getElementById('studentSignupForm')) validateStudent(()=>{}, ()=>{}, ()=>2, ()=>document.getElementById('studentSignupForm'));
+            });
+            spCityOptionsEl.appendChild(div);
+          });
+        }
+        spCityOptionsEl.classList.add('show');
+      }
+      if (spCitySearch) {
+        spCitySearch.addEventListener('input', (e)=> populateStudentCityOptions(e.target.value));
+        spCitySearch.addEventListener('focus', ()=> populateStudentCityOptions(spCitySearch.value || ''));
+      }
+
+      // click-away for student search-dropdowns to hide options
+      document.addEventListener('click', function(e){
+        if (spProvinceDropdown && !spProvinceDropdown.contains(e.target) && spProvinceOptionsEl) spProvinceOptionsEl.classList.remove('show');
+        const sdDropdown = document.getElementById('studentDistrictDropdown');
+        if (sdDropdown && !sdDropdown.contains(e.target) && spDistrictOptionsEl) spDistrictOptionsEl.classList.remove('show');
+        const scDropdown = document.getElementById('studentCityDropdown');
+        if (scDropdown && !scDropdown.contains(e.target) && spCityOptionsEl) spCityOptionsEl.classList.remove('show');
+      });
+
+      // initial district/city states for student
+      if (!spProvinceHidden.value) {
+        document.getElementById('studentDistrictDropdown').classList.add('hidden'); document.getElementById('studentDistrictHelper').classList.remove('hidden');
+        document.getElementById('studentCityDropdown').classList.add('hidden'); document.getElementById('studentCityHelper').classList.remove('hidden');
+      } else populateStudentDistrictOptions();
+
+      // Ensure experience dropdown's hidden input triggers validation on change (some browsers may not emit input on hidden)
+      const teacherExperienceHidden = document.getElementById('teacher-experience');
+      if (teacherExperienceHidden) {
+        teacherExperienceHidden.addEventListener('change', ()=> {
+          teacherExperienceHidden.dataset.touched = 'true';
+          if (document.getElementById('teacherSignupForm')) validateTeacher(()=>{}, ()=>{}, ()=>2, ()=>document.getElementById('teacherSignupForm'));
+        });
+      }
+
+      /* ---------- DOB selects initialization & helpers (student & teacher) ---------- */
+      function populateDOBSelects(prefix) {
+        const dayEl = document.getElementById(prefix + '-dob-day');
+        const monthEl = document.getElementById(prefix + '-dob-month');
+        const yearEl = document.getElementById(prefix + '-dob-year');
+        const hiddenEl = document.getElementById(prefix + '-dob');
+        if (!dayEl || !monthEl || !yearEl || !hiddenEl) return;
+
+        // populate days
+        dayEl.innerHTML = '<option value="">Day</option>';
+        for (let d = 1; d <= 31; d++) {
+          const opt = document.createElement('option');
+          opt.value = String(d).padStart(2,'0');
+          opt.textContent = d;
+          dayEl.appendChild(opt);
+        }
+
+        // populate months
+        const months = [
+          'January','February','March','April','May','June',
+          'July','August','September','October','November','December'
+        ];
+        monthEl.innerHTML = '<option value="">Month</option>';
+        months.forEach((m, idx) => {
+          const opt = document.createElement('option');
+          const val = String(idx+1).padStart(2,'0');
+          opt.value = val;
+          opt.textContent = (idx+1) + ' – ' + m;
+          monthEl.appendChild(opt);
+        });
+
+        // years: reasonable range (1900..currentYear)
+        const currentYear = new Date().getFullYear();
+        yearEl.innerHTML = '<option value="">Year</option>';
+        for (let y = currentYear; y >= 1900; y--) {
+          const opt = document.createElement('option');
+          opt.value = String(y);
+          opt.textContent = String(y);
+          yearEl.appendChild(opt);
+        }
+
+        function updateHiddenDOB() {
+          const d = dayEl.value;
+          const m = monthEl.value;
+          const y = yearEl.value;
+          if (!d || !m || !y) {
+            hiddenEl.value = '';
+            return;
+          }
+          const iso = `${y}-${m}-${d}`;
+          // prevent future dates
+          const dt = new Date(iso + 'T00:00:00');
+          if (isNaN(dt.getTime())) { hiddenEl.value = ''; return; }
+          const today = new Date();
+          // compare only date parts
+          const todayStr = today.toISOString().split('T')[0];
+          if (iso > todayStr) {
+            hiddenEl.value = '';
+            return;
+          }
+          hiddenEl.value = iso;
+          hiddenEl.dataset.touched = 'true';
+          // trigger validation on change
+          if (prefix === 'student') {
+            if (document.getElementById('studentSignupForm')) validateStudent(()=>{}, ()=>{}, ()=>0, ()=>document.getElementById('studentSignupForm'));
+          } else {
+            if (document.getElementById('teacherSignupForm')) validateTeacher(()=>{}, ()=>{}, ()=>0, ()=>document.getElementById('teacherSignupForm'));
+          }
+        }
+
+        dayEl.addEventListener('change', updateHiddenDOB);
+        monthEl.addEventListener('change', updateHiddenDOB);
+        yearEl.addEventListener('change', updateHiddenDOB);
+
+        // If hidden has existing value (e.g., from form reset or server), pre-fill selects
+        if (hiddenEl.value) {
+          const parts = hiddenEl.value.split('-');
+          if (parts.length === 3) {
+            const [yy, mm, dd] = parts;
+            yearEl.value = yy;
+            monthEl.value = mm;
+            dayEl.value = dd;
+          }
+        }
+      }
+
+      populateDOBSelects('student');
+      populateDOBSelects('teacher');
+
+      /* ---------- STUDENT: populate DOB sets done ---------- */
+
+    } // end setup
+
+    /* ---------- password checklist behaviour ---------- */
+    const studentPassword = document.getElementById('password'), teacherPassword = document.getElementById('teacher-password');
+    const studentChecklist = document.getElementById('password-checklist'), teacherChecklist = document.getElementById('password-checklist-teacher');
+
+    function updateChecklist(input, checklistType) {
+      if (!input || !checklistType) return;
+      const val = (input.value || '').trim();
+      const checklist = checklistType === 'student' ? studentChecklist : teacherChecklist;
+      if (!checklist) return;
+      checklist.classList.toggle('hidden', val === '');
+      checklist.setAttribute('aria-hidden', val === '' ? 'true' : 'false');
+      const rules = [
+        { el: checklist.querySelector('#length-check-' + checklistType),    test: val.length >= 6 },
+        { el: checklist.querySelector('#uppercase-check-' + checklistType), test: /[A-Z]/.test(val) },
+        { el: checklist.querySelector('#number-check-' + checklistType),    test: /\d/.test(val) }
+      ];
+      rules.forEach(rule => {
+        if (rule.el) {
+          const icon = rule.el.querySelector('.icon');
+          if (icon) {
+            if (rule.test) { icon.classList.remove('bx-x-circle'); icon.classList.add('bx-check-circle'); icon.style.color = '#4CAF50'; }
+            else { icon.classList.remove('bx-check-circle'); icon.classList.add('bx-x-circle'); icon.style.color = '#f44336'; }
+          }
+          rule.el.classList.toggle('valid', rule.test);
+          rule.el.classList.toggle('invalid', !rule.test);
+        }
+      });
+    }
+
+    if (studentPassword) studentPassword.addEventListener('input', ()=> updateChecklist(studentPassword,'student'));
+    if (teacherPassword) teacherPassword.addEventListener('input', ()=> updateChecklist(teacherPassword,'teacher'));
+
+    /* ---------- initialize on DOM ready ---------- */
+    window.addEventListener('DOMContentLoaded', ()=> {
+      try { if (studentPassword && studentPassword.value) updateChecklist(studentPassword,'student'); } catch(e){}
+      try { if (teacherPassword && teacherPassword.value) updateChecklist(teacherPassword,'teacher'); } catch(e){}
+      try { setup(); } catch(e){ console.error('setup failed', e); }
+    });
+
+    // hide checklists on clickaway
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.input-wrapper') && !e.target.closest('.toggle-password') && !e.target.closest('.checklist')) {
+        if (studentChecklist) studentChecklist.classList.add('hidden');
+        if (teacherChecklist) teacherChecklist.classList.add('hidden');
+      }
+    });
+
+  })();
+  </script>
+</body>
+</html>
